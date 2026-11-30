@@ -10,6 +10,8 @@ Multiplayer means parties who don't already know each other — an agent paying 
 
 Public repository: [github.com/Quidli/connect-mcp](https://github.com/Quidli/connect-mcp)
 
+Not using MCP? Everything here is also available over plain HTTP — see [REST API](#rest-api).
+
 ## Try it in one command
 
 No API key required.
@@ -442,6 +444,35 @@ World Chain Sepolia (`4801`) is also listed, as a testnet.
 - `connect_drop` sends native tokens when `tokenContract` is omitted. For an ERC-20 or SPL token you pass its contract address or mint.
 - **On Arc (`5042`) the native token is USDC**, not ETH. Omitting `tokenContract` there sends USDC.
 - **Balance coverage depends on the chain.** `connect_drop_balance` returns the native balance everywhere. ERC-20 balances come from a per-chain provider: Moralis on Monad and Base, Blockscout on Robinhood Chain, and other chains may return only native plus featured tokens. Zero balances are omitted, spam tokens can appear, and a token the provider doesn't index can be missing. If you know its contract address you can still send it by passing `tokenContract`.
+
+## REST API
+
+Every MCP tool is a thin wrapper over the Connect API, so you can call it directly from a bot, a backend or a script — no MCP client needed.
+
+- Base URL: `https://api.connect.quid.li`
+- Interactive reference: [connect.quid.li/docs](https://connect.quid.li/docs)
+- OpenAPI spec: [api.connect.quid.li/openapi.json](https://api.connect.quid.li/openapi.json)
+
+Resolve a handle to a wallet:
+
+```bash
+curl -X POST https://api.connect.quid.li/lookup \
+  -H "content-type: application/json" \
+  -d '{"recipients":[{"type":"github","username":"justinquidli"}]}'
+```
+
+That call works without a key. Add an `x-api-key` header with your [Connect API key](https://connect.quid.li) for higher limits and to send tokens (`POST /drop`).
+
+| REST endpoint | MCP tool |
+| ------------- | -------- |
+| `POST /lookup` | `connect_lookup` |
+| `POST /scores` | `connect_scores_batch` |
+| `GET /chains` | `connect_get_chains` |
+| `GET /price` | `connect_get_price` |
+| `GET /drop/balance` | `connect_drop_balance` |
+| `POST /drop` | `connect_drop` |
+
+The trust endpoints (`/trust`, `/trust/check`, `/trust/graph/...`) are in the reference.
 
 ## Tools
 
