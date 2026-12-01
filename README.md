@@ -14,7 +14,32 @@ Not using MCP? Everything here is also available over plain HTTP — see [REST A
 
 ## Try it in one command
 
-No API key required.
+No API key required. Pick either route — both expose the same tools.
+
+### Run it from npm
+
+**Claude Code:**
+
+```bash
+claude mcp add quidli -- npx -y @quidli/connect-mcp
+```
+
+**Cursor, Claude Desktop, or any other MCP client** — add this to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "quidli-connect": {
+      "command": "npx",
+      "args": ["-y", "@quidli/connect-mcp"]
+    }
+  }
+}
+```
+
+Runs on your machine (Node.js 20+), so keys and wallet credentials stay local, and `npx` picks up each new release automatically.
+
+### Or use the hosted URL
 
 **Claude Code:**
 
@@ -36,12 +61,6 @@ gemini mcp add -s user -t http quidli https://mcp.connect.quid.li/
 
 ```bash
 codex mcp add quidli --url https://mcp.connect.quid.li/
-```
-
-**Local (any client)** — installs from npm and runs on your machine:
-
-```bash
-npx -y @quidli/connect-mcp
 ```
 
 See [Choose how to connect](#choose-how-to-connect) below for API keys, x402 wallet pay-per-call, and full config snippets.
@@ -83,8 +102,8 @@ Lookup, scores, trust reads, and price run without a key under a shared anonymou
 | --------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | **Setup**       | Add a URL in MCP settings                                                            | Run a local process via `npx`                                                              |
 | **Auth**        | Optional API key. Without a key: lookup/scores/trust reads under a shared anonymous quota; price/chains are public | API key, x402 pay-per-call, or none for lookup/scores                                |
-| **Pros**        | No install; try without a key; always on Quidli infrastructure                       | Wallet private key never leaves your machine; pay per call with USDC instead of an API key |
-| **Cons**        | Anonymous traffic shares a global rate limit; no pay-per-call billing                | Requires Node.js 20+; `npx` may download the package on first run                          |
+| **Pros**        | No install; try without a key; always on Quidli infrastructure                       | Wallet private key never leaves your machine; pay per call with USDC instead of an API key; always runs the latest release |
+| **Cons**        | Anonymous traffic shares a global rate limit; no pay-per-call billing                | Requires Node.js 20+                                                                       |
 | **Limitations** | Cannot use x402 / wallet auth — do **not** send a private key to the hosted endpoint | x402 mode needs USDC on Base (mainnet `8453`); `connect_drop` requires an API key          |
 
 
@@ -92,7 +111,7 @@ Get a Connect API key at [connect.quid.li](https://connect.quid.li) → **Enable
 
 ---
 
-## Hosted (recommended)
+## Hosted
 
 Zero local setup. Lookup, scores, and price work without an API key (shared anonymous quota). Add a key for higher limits, your profile (`connect_me`), and Smart Send.
 
