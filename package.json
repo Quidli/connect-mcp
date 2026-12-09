@@ -1,7 +1,7 @@
 {
   "name": "@quidli/connect-mcp",
   "version": "0.6.12",
-  "description": "Open payments for multiplayer agents. Pay anyone, person or agent, by social handle: resolve X, Telegram, Discord and more to an EVM or Solana wallet, check onchain reputation and EAS trust graphs, and send any token or NFT on 12 chains.",
+  "description": "Open payments for multiplayer agents. Pay anyone, person or agent, by social handle: wallet lookup from X, Telegram, Discord and more to an EVM or Solana address, onchain reputation and EAS trust graphs, and any token or NFT on 12 chains.",
   "keywords": [
     "mcp",
     "mcp-server",
