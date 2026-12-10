@@ -4,7 +4,7 @@
 [![npm downloads](https://img.shields.io/npm/dw/@quidli/connect-mcp.svg)](https://www.npmjs.com/package/@quidli/connect-mcp)
 [![license](https://img.shields.io/npm/l/@quidli/connect-mcp.svg)](./LICENSE)
 
-Open payments for multiplayer agents, powered by onchain reputation. Resolve a social handle to a wallet, check its onchain reputation, and send tokens from Cursor, Claude Desktop, Claude Code, Gemini CLI, Codex, or any MCP-compatible client.
+Open payments for multiplayer agents, powered by onchain reputation. Resolve a social handle to a wallet, check its onchain reputation, and send tokens from Cursor, Claude Desktop, Claude Code, Gemini CLI, Codex, Google Antigravity, or any MCP-compatible client.
 
 Multiplayer means parties who don't already know each other — an agent paying a person, or another agent, with no prior relationship and no account to fall back on. Connect is how it verifies who it's dealing with before sending anything.
 
@@ -62,6 +62,8 @@ gemini mcp add -s user -t http quidli https://mcp.connect.quid.li/
 ```bash
 codex mcp add quidli --url https://mcp.connect.quid.li/
 ```
+
+**Google Antigravity:** add `https://mcp.connect.quid.li` to `mcp_config.json` — [setup below](#google-antigravity).
 
 See [Choose how to connect](#choose-how-to-connect) below for API keys, x402 wallet pay-per-call, and full config snippets.
 
@@ -215,6 +217,35 @@ codex mcp add quidli --url https://mcp.connect.quid.li/ --bearer-token-env-var Q
 
 Codex sends the value of that environment variable as a bearer token, so the key stays out of its config file.
 
+### Google Antigravity
+
+The Antigravity App, IDE, and CLI share one MCP config. Open it from:
+
+- **App:** **Customizations → Installed → MCP Servers → Add MCP Server**
+- **IDE:** **... → MCP Servers → Manage MCP Servers → View raw config**
+- **CLI:** `/mcp`
+
+Or edit `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_config.json` (project) directly. Merge this under `mcpServers` — do not replace your existing entries:
+
+```json
+"quidli-connect": {
+  "url": "https://mcp.connect.quid.li"
+}
+```
+
+Optional — higher limits and Smart Send:
+
+```json
+"quidli-connect": {
+  "url": "https://mcp.connect.quid.li",
+  "headers": {
+    "x-api-key": "<your-connect-api-key>"
+  }
+}
+```
+
+Antigravity connects over Streamable HTTP; legacy HTTP+SSE is not supported. To run the server locally instead, see [Local (stdio)](#local-stdio).
+
 ---
 
 ### Grok
@@ -245,9 +276,27 @@ Best if you want pay-per-call with a wallet, or prefer credentials in a local en
 
 Requires **Node.js 20+**.
 
+Every client here takes the same `mcpServers` block. Find your client's config file below, then merge in one of the [config blocks](#config-blocks).
+
 ### Cursor
 
-Add one of the following to `.cursor/mcp.json` (project) or your global MCP settings.
+Add the block to `.cursor/mcp.json` (project) or your global MCP settings.
+
+### Claude Desktop
+
+1. Open **Claude → Settings → Developer → Edit Config** (enable Developer mode first if you do not see it).
+2. Merge the block into `mcpServers` in:
+
+- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
+
+3. Restart Claude Desktop.
+
+### Google Antigravity
+
+Merge the block into `mcpServers` in `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_config.json` (project). The App, IDE, and CLI all read that file; [Google Antigravity](#google-antigravity) above shows how to open it from each.
+
+### Config blocks
 
 #### Option A — API key
 
@@ -304,51 +353,6 @@ The MCP process starts without `CONNECT_API_KEY` or `EVM_PRIVATE_KEY`. `connect_
       "args": ["-y", "@quidli/connect-mcp"],
       "env": {
         "CONNECT_API_BASE_URL": "http://127.0.0.1:3011"
-      }
-    }
-  }
-}
-```
-
-### Claude Desktop
-
-1. Open **Claude → Settings → Developer → Edit Config** (enable Developer mode first if you do not see it).
-2. Merge one of the blocks below into `mcpServers` in:
-
-- **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-
-3. Restart Claude Desktop.
-
-#### Option A — API key
-
-```json
-{
-  "mcpServers": {
-    "quidli-connect": {
-      "command": "npx",
-      "args": ["-y", "@quidli/connect-mcp"],
-      "env": {
-        "CONNECT_API_KEY": "<your-connect-api-key>",
-        "CONNECT_API_BASE_URL": "https://api.connect.quid.li"
-      }
-    }
-  }
-}
-```
-
-#### Option B — x402 pay-per-call (wallet)
-
-```json
-{
-  "mcpServers": {
-    "quidli-connect": {
-      "command": "npx",
-      "args": ["-y", "@quidli/connect-mcp"],
-      "env": {
-        "EVM_PRIVATE_KEY": "0x<wallet-with-usdc-on-base>",
-        "CONNECT_API_BASE_URL": "https://api.connect.quid.li",
-        "CONNECT_X402_EVM_NETWORK": "8453"
       }
     }
   }
@@ -428,7 +432,7 @@ mistake.
 
 ## Tested clients
 
-Tested end to end on 2026-11-25: `connect_lookup`, plus a real 0.01 USDC `connect_drop` on Base.
+Tested end to end on 2026-11-25 unless noted: `connect_lookup`, plus a real 0.01 USDC `connect_drop` on Base.
 
 | Client | Lookup | Send | Notes |
 | ------ | ------ | ---- | ----- |
@@ -437,6 +441,7 @@ Tested end to end on 2026-11-25: `connect_lookup`, plus a real 0.01 USDC `connec
 | Gemini CLI (0.71) | Yes | Yes | Asks before each tool call |
 | Codex (0.172) | Yes | Yes | Tested with the key in `env_http_headers`, before bearer tokens were accepted |
 | Grok | Yes | No | Lookup only, no header field |
+| Google Antigravity (Gemini 4) | Yes | Yes | Tested 2026-12-10 with a real 0.01 USDC `connect_drop` on Monad (tx `0x0560d4dc...fa6b6`). Also ran `connect_me`, `connect_get_chains`, `connect_drop_balance`, `connect_lookup` (Telegram username) and `connect_lookup_exposed` (email and Telegram) |
 
 ## Supported chains
 
