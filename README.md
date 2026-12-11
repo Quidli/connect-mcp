@@ -246,6 +246,8 @@ Optional — higher limits and Smart Send:
 
 Antigravity connects over Streamable HTTP; legacy HTTP+SSE is not supported. To run the server locally instead, see [Local (stdio)](#local-stdio).
 
+This repository also ships as a drop-in Antigravity plugin (`plugin.json`, `mcp_config.json`, and `skills/quidli-connect/SKILL.md`). Clone or copy it into `~/.gemini/config/plugins/quidli-connect` (global) or `<workspace>/.agents/plugins/quidli-connect` (project) to install the MCP config and workflow skill together.
+
 ---
 
 ### Grok

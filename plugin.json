@@ -1,0 +1,18 @@
+{
+  "name": "quidli-connect",
+  "displayName": "Quidli Connect",
+  "version": "0.6.12",
+  "description": "Open payments for multiplayer agents. Pay any person or agent by social handle, check onchain reputation and EAS trust graphs, and send tokens or NFTs on 12 chains.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show my Quidli Connect profile, scores, and linked accounts",
+    "Resolve a GitHub or Telegram handle to a wallet and check its reputation score",
+    "Check my USDC balances across supported chains and send a Smart Send drop"
+  ],
+  "author": {
+    "name": "Quidli",
+    "url": "https://quidli.xyz"
+  },
+  "homepage": "https://connect.quid.li",
+  "repository": "https://github.com/Quidli/connect-mcp"
+}
