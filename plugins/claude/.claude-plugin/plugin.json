@@ -1,0 +1,39 @@
+{
+  "name": "quidli-connect",
+  "displayName": "Quidli Connect",
+  "version": "1.0.0",
+  "description": "Open payments for multiplayer agents. Resolve social handles to EVM and Solana wallets, read social reputation and EAS trust graphs, and prepare token or NFT sends on 12 chains.",
+  "author": {
+    "name": "Quidli",
+    "email": "hey@quid.li",
+    "url": "https://quidli.xyz"
+  },
+  "homepage": "https://connect.quid.li",
+  "documentationUrl": "https://github.com/Quidli/connect-mcp#readme",
+  "supportUrl": "https://github.com/Quidli/connect-mcp/issues",
+  "privacyPolicyUrl": "https://quidli.xyz/privacy",
+  "repository": "https://github.com/Quidli/connect-mcp",
+  "license": "MIT",
+  "keywords": [
+    "payments",
+    "agent-payments",
+    "wallet-lookup",
+    "reputation",
+    "trust-graph",
+    "ethereum",
+    "solana",
+    "mcp"
+  ],
+  "mcpServers": {
+    "quidli-connect": {
+      "type": "http",
+      "url": "https://mcp.connect.quid.li"
+    }
+  },
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "mcp.connect.quid.li"
+    ]
+  }
+}

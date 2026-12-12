@@ -296,6 +296,8 @@ Add the block to `.cursor/mcp.json` (project) or your global MCP settings.
 
 Or pack [`plugins/claude-desktop/`](./plugins/claude-desktop/) with `npx -y @anthropic-ai/mcpb pack` and install the `.mcpb` bundle under **Settings → Extensions → Advanced settings → Install Extension...** for a branded card with a built-in `Connect API Key` field.
 
+Or install the Claude plugin from [`plugins/claude/`](./plugins/claude/), which pairs the hosted connector with five workflow skills (lookup, reputation, trust, send and setup). In Claude Code run `/plugin install quidli-connect --marketplace Quidli/connect-mcp`; in Claude, upload a zip of the folder under **Customize → Plugins**. The plugin's connector is keyless, so Smart Send still needs a server configured with your API key as shown above.
+
 ### Google Antigravity
 
 Merge the block into `mcpServers` in `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_config.json` (project). The App, IDE, and CLI all read that file; [Google Antigravity](#google-antigravity) above shows how to open it from each.

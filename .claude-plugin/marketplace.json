@@ -1,0 +1,17 @@
+{
+  "name": "quidli",
+  "owner": {
+    "name": "Quidli",
+    "email": "hey@quid.li"
+  },
+  "metadata": {
+    "description": "Quidli Connect for Claude: open payments for multiplayer agents."
+  },
+  "plugins": [
+    {
+      "name": "quidli-connect",
+      "source": "./plugins/claude",
+      "description": "Open payments for multiplayer agents. Resolve social handles to wallets, read social reputation and trust graphs, and prepare token or NFT sends on 12 chains."
+    }
+  ]
+}

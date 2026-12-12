@@ -1,0 +1,62 @@
+---
+name: lookup
+description: >
+  Resolve a social handle to its EVM and Solana wallets with Quidli Connect. Use when the
+  user asks to "look up" someone, "find the wallet for @handle", "what's X's address",
+  "resolve this handle", "who is behind this wallet", or wants to see which accounts a
+  person has linked on Connect.
+metadata:
+  version: "1.0.0"
+---
+
+# Lookup
+
+Resolve people to wallets, or show what a person has made public on Connect.
+
+## Pick the tool
+
+| The user wants | Tool |
+| --- | --- |
+| The wallet for one or more handles | `connect_lookup` |
+| Everything a person has exposed: linked accounts, profile, wallets | `connect_lookup_exposed` |
+| To start from a wallet address or a Connect username | `connect_lookup_exposed` (types `wallet`, `username`) |
+
+## Write the identity
+
+Each identity is an object with a `type` and either `username` or `id`.
+
+- `type`: `twitter` (X), `farcaster`, `telegram`, `discord`, `github`, `linkedin`, `slack`, `email`, `phone`. `connect_lookup_exposed` also takes `wallet` and `username` (a Connect username).
+- Handles go in `username`, without the leading `@`. `slack` accepts `id` only.
+- Numeric platform ids, email addresses, phone numbers in international format (`+33…`) and wallet addresses go in `id`.
+- Never guess the platform. If the user gives a bare handle with no platform, ask which one. A handle on X and the same handle on GitHub are different people until proven otherwise.
+
+## Know the side effect before calling
+
+`connect_lookup` creates a wallet for any recipient who does not have one yet. It costs the caller nothing, but it is not a no-op for the recipient. So:
+
+- Look up only identities the user named. Do not invent test handles.
+- For a bulk list (more than about 10), state how many identities will be resolved before calling.
+- To inspect without provisioning, use `connect_lookup_exposed`.
+
+## Handle the response
+
+- `status: processing` means the wallet is still being created. Retry the same payload after a few seconds, up to three times, then report it as pending.
+- Batch all identities into one call. Do not loop one by one.
+- A failed entry in a batch does not fail the others. Report each on its own line.
+
+## Present the result
+
+Lead with the answer. One line per person for a single lookup:
+
+> **@alice** on X → EVM `0x12ab…9f3c` · Solana `7xKX…sAsU`
+
+Use a table for three or more people, with columns: Identity, EVM wallet, Solana wallet, Status.
+
+- Shorten addresses in prose (`0x12ab…9f3c`), and give the full address in a code block when the user is going to copy it or send to it.
+- State whether a wallet was newly created when the response shows it.
+- The EVM wallet is used on every EVM chain. The Solana wallet is used only on Solana. Never offer one in place of the other.
+- Say "social reputation" if scores come back with a profile. See the reputation skill for how to read them.
+
+## Offer the next step
+
+After a lookup, one short line is enough: check their social reputation, check trust, or send to them. Do not start a send unprompted.
