@@ -246,7 +246,7 @@ Optional — higher limits and Smart Send:
 
 Antigravity connects over Streamable HTTP; legacy HTTP+SSE is not supported. To run the server locally instead, see [Local (stdio)](#local-stdio).
 
-This repository also ships as a drop-in Antigravity plugin (`plugin.json`, `mcp_config.json`, and `skills/quidli-connect/SKILL.md`). Clone or copy it into `~/.gemini/config/plugins/quidli-connect` (global) or `<workspace>/.agents/plugins/quidli-connect` (project) to install the MCP config and workflow skill together.
+This repository also ships a drop-in Antigravity plugin bundle under [`plugins/antigravity/`](./plugins/antigravity/) (`plugin.json`, `mcp_config.json`, `assets/logo.png`, `skills/quidli-connect/SKILL.md`, and a clean Overview `README.md`). Copy `plugins/antigravity` into `~/.gemini/config/plugins/quidli-connect` (global) or `<workspace>/.agents/plugins/quidli-connect` (project) to install the MCP config and workflow skill together.
 
 ---
 
@@ -293,6 +293,8 @@ Add the block to `.cursor/mcp.json` (project) or your global MCP settings.
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
 3. Restart Claude Desktop.
+
+Or pack [`plugins/claude-desktop/`](./plugins/claude-desktop/) with `npx -y @anthropic-ai/mcpb pack` and install the `.mcpb` bundle under **Settings → Extensions → Advanced settings → Install Extension...** for a branded card with a built-in `Connect API Key` field.
 
 ### Google Antigravity
 

@@ -1,0 +1,48 @@
+{
+  "manifest_version": "0.3",
+  "name": "quidli-connect",
+  "display_name": "Quidli Connect",
+  "version": "0.6.12",
+  "description": "Open payments for multiplayer agents. Resolve social handles to EVM/Solana wallets, check onchain reputation and EAS trust graphs, and send tokens or NFTs on 12 chains.",
+  "author": {
+    "name": "Quidli",
+    "email": "hey@quid.li",
+    "url": "https://quidli.xyz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Quidli/connect-mcp"
+  },
+  "homepage": "https://connect.quid.li",
+  "documentation": "https://github.com/Quidli/connect-mcp#readme",
+  "support": "https://github.com/Quidli/connect-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "npx",
+      "args": ["-y", "@quidli/connect-mcp"],
+      "env": {
+        "CONNECT_API_KEY": "${user_config.connect_api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "connect_api_key": {
+      "type": "string",
+      "title": "Connect API Key",
+      "description": "Optional for lookups, reputation checks, and trust reads. Required for connect_me, Smart Send (connect_drop), and trust writes. Get a key at https://connect.quid.li",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "license": "MIT"
+}
