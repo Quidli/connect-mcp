@@ -11,7 +11,7 @@
     {
       "name": "quidli-connect",
       "source": "./plugins/claude",
-      "description": "Open payments for multiplayer agents. Resolve social handles to wallets, read social reputation and trust graphs, and prepare token or NFT sends on 12 chains."
+      "description": "Agentic payments by social handle. Agents resolve handles to EVM and Solana wallets and check social reputation and onchain trust graphs. With a Connect API key, they can also prepare token and NFT sends on 12 chains."
     }
   ]
 }

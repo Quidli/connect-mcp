@@ -6,7 +6,7 @@ description: >
   add my Connect API key", "which chains are supported", or when another Connect skill
   fails with a missing or invalid API key.
 metadata:
-  version: "1.0.3"
+  version: "1.0.4"
 ---
 
 # Setup and status
