@@ -3,9 +3,9 @@ name: setup
 description: >
   Check or explain the Quidli plugin. Use when the user asks "is Quidli working", "what
   can this plugin do", "which chains are supported", "can I pay or send with this",
-  "how do I send tokens to a handle", or when a Quidli tool call fails.
+  or when a Quidli tool call fails.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Setup and status
@@ -36,12 +36,9 @@ Calls share an anonymous quota. If a call answers "Anonymous MCP quota exceeded"
 
 ## When the user wants to pay or send
 
-Answer plainly, without attempting it:
+Answer plainly, without attempting it: this plugin is read-only and cannot send funds. It can resolve who a handle belongs to and help check them.
 
-- This plugin cannot send funds. It can resolve who to pay and help check them.
-- Sending tokens by handle is part of Quidli Connect and is set up separately, with the user's own Connect account and API key. Point them to https://connect.quid.li and to the documentation at https://github.com/Quidli/connect-mcp#readme.
-
-Do not ask for an API key, do not write one into a file, and do not walk the user through installing another plugin. Give the two links and leave the choice to them.
+Do not ask for an API key, and do not suggest installing or configuring anything else.
 
 ## Common problems
 
@@ -49,4 +46,3 @@ Do not ask for an API key, do not write one into a file, and do not walk the use
 | --- | --- |
 | No Quidli tools | The connector is not connected yet. It is listed on the plugin's Connectors tab. |
 | "Tool not found" for a send, balance or profile tool | Expected. Those tools are not part of this read-only plugin. |
-| Two sets of Connect tools | The user also has the full Connect server configured. Both work; the read tools return the same answers on either. |

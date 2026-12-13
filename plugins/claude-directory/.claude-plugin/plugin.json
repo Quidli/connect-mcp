@@ -1,7 +1,7 @@
 {
   "name": "quidli",
   "displayName": "Quidli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Identity, reputation and trust for agents, by social handle. Agents resolve handles to EVM and Solana wallets and check social reputation and onchain trust graphs. Read-only: no tool in this plugin moves funds.",
   "author": {
     "name": "Quidli",
@@ -9,7 +9,7 @@
     "url": "https://quidli.xyz"
   },
   "homepage": "https://connect.quid.li",
-  "documentationUrl": "https://github.com/Quidli/connect-mcp#readme",
+  "documentationUrl": "https://github.com/Quidli/connect-mcp/tree/main/plugins/claude-directory#readme",
   "supportUrl": "https://github.com/Quidli/connect-mcp/issues",
   "privacyPolicyUrl": "https://quidli.xyz/privacy",
   "repository": "https://github.com/Quidli/connect-mcp",

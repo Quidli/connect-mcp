@@ -5,7 +5,7 @@ description: >
   "does X trust @handle", "who does X trust", "who trusts this account", "is @handle in
   this trust graph", or wants to check a list of handles against a trust graph.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Trust
@@ -34,4 +34,4 @@ Trust on Connect is a set of one-way attestations: "A trusts B, at level N, in c
 
 ## When the user wants to add or remove trust
 
-Say plainly that this plugin is read-only. Creating and revoking attestations is done by the wallet owner through Quidli Connect; see the setup skill for where to point them.
+Say plainly that this plugin is read-only and cannot create or revoke an attestation.

@@ -22,9 +22,9 @@ This plugin lets Claude find and check who an agent is dealing with. It resolves
 - **What is sent:** the handles, emails, phone numbers and wallet addresses you ask Claude to look up go to the Connect server. The plugin sends nothing else and reads no credentials from your machine.
 - **A side effect to know:** looking up a handle that has no wallet yet creates one for that person, so they can be reached later. To inspect without creating anything, ask for the accounts a person has exposed.
 
-## Sending by handle
+## Read-only by design
 
-This plugin does not send funds. Paying a person or an agent by social handle is part of Quidli Connect and is set up separately, with your own Connect account and API key. See [connect.quid.li](https://connect.quid.li) and the [Connect documentation](https://github.com/Quidli/connect-mcp#readme).
+This plugin does not send funds, read balances or write attestations, and it has no setting that turns those on.
 
 ## Supported chains
 
@@ -32,8 +32,8 @@ Ethereum, Base, Polygon, OP Mainnet, Arbitrum One, Avalanche, World Chain, Arc, 
 
 ## Links
 
-- Connect: https://connect.quid.li
-- Server source and docs: https://github.com/Quidli/connect-mcp
+- Quidli: https://connect.quid.li
+- Source: https://github.com/Quidli/connect-mcp/tree/main/plugins/claude-directory
 - Issues: https://github.com/Quidli/connect-mcp/issues
 - Privacy policy: https://quidli.xyz/privacy
 

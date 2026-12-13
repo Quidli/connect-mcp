@@ -6,7 +6,7 @@ description: >
   "resolve this handle", "who is behind this wallet", or wants to see which accounts a
   person has linked on Connect.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Lookup
@@ -61,4 +61,4 @@ Use a table for three or more people, with columns: Identity, EVM wallet, Solana
 
 ## Offer the next step
 
-After a lookup, one short line is enough: check their social reputation or check trust. This plugin is read-only and has no tool that sends funds; if the user wants to pay the person, see the setup skill.
+After a lookup, one short line is enough: check their social reputation or check trust. This plugin is read-only and has no tool that sends funds.
