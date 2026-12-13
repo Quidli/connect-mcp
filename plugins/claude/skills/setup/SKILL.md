@@ -6,7 +6,7 @@ description: >
   add my Connect API key", "which chains are supported", or when another Connect skill
   fails with a missing or invalid API key.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Setup and status
@@ -22,7 +22,7 @@ The plugin's connector is the hosted Connect server at `https://mcp.connect.quid
 | `connect_trust_check`, `connect_trust_graph` | `connect_trust_create`, `connect_trust_revoke` |
 | `connect_get_chains`, `connect_get_price` | |
 
-Keyless calls share an anonymous quota. If a call is rate limited, say so and suggest trying again shortly.
+Keyless calls share an anonymous quota. If a call answers "Anonymous MCP quota exceeded", say so and suggest trying again shortly; an API key raises the limit.
 
 ## Run a status check
 
@@ -51,7 +51,7 @@ The key is a credential. Never ask the user to paste it into the chat, never wri
 | Symptom | Cause and fix |
 | --- | --- |
 | No Connect tools | The connector is not connected yet. It is listed on the plugin's Connectors tab. |
-| "API key missing" on a send, balance or `connect_me` | Expected in keyless mode. See the section above. |
+| "API key missing" or "requires CONNECT_API_KEY" on a send, balance or `connect_me` | Expected in keyless mode. See the section above. |
 | Two sets of Connect tools | Another server named `quidli-connect` is also configured. Keep one. |
-| Sends fail with a delegation or policy error | Smart Send must be re-enabled for the wallet at https://connect.quid.li/smart-send. |
-| Trust writes fail | They need the attestation signer enrolled and ETH on Base for gas. |
+| A send answers "Smart Send is disabled" or "No active delegation on chainId N" | The wallet is not set up to send on that chain. The owner enables Smart Send or signs a delegation at https://connect.quid.li/smart-send. |
+| A trust write answers "Trust attestations are disabled" | The attestation signer is not registered. The owner re-enables Smart Send at https://connect.quid.li/smart-send. Writes also need ETH on Base for gas. |

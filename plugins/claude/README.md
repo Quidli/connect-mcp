@@ -10,7 +10,7 @@ This plugin gives Claude the Quidli Connect tools and five skills that know how 
 /plugin install quidli-connect --marketplace Quidli/connect-mcp
 ```
 
-Or add it from the plugin directory in Claude.
+Or, in Claude, upload a zip of this folder under **Customize → Plugins**.
 
 ## Skills
 
@@ -37,7 +37,7 @@ Smart Send, balances, your own profile and trust writes need a [Connect API key]
 
 ## Human in the loop
 
-Sends and trust writes are irreversible onchain actions. The skills require Claude to show the recipients, amount, token, chain and total, and to wait for an explicit yes, before any send or attestation. On the Connect side, the wallet owner can cap the amount per transfer, restrict recipients and set an expiry when signing a delegation, and the chain enforces those limits.
+Sends and trust writes are irreversible onchain actions. The skills require Claude to show the recipients, amount, token, chain and total, and to wait for an explicit yes, before any send or attestation. Connect also has onchain limits for sends that run through a delegation: when signing one on an EVM chain, the wallet owner can optionally cap the amount per transfer for a token, restrict the recipients and set an expiry. Those limits bind only sends executed through that delegation. They are per transfer, not a cap on total spend, and they do not apply to sends that use Smart Send or to Solana sends.
 
 ## Supported chains
 

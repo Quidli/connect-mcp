@@ -36,12 +36,12 @@ Amounts are integer strings in the token's smallest unit.
 
 | Standard | Set | Per recipient |
 | --- | --- | --- |
-| ERC-721 | `tokenStandard: "erc721"`, `tokenContract` = collection | `tokenId`. No amount. One NFT per recipient. |
+| ERC-721 | `tokenStandard: "erc721"`, `tokenContract` = collection | `tokenId`. No amount. One NFT per recipient, and each `tokenId` only once. |
 | ERC-1155 | `tokenStandard: "erc1155"`, `tokenContract` = contract | `tokenId` and `tokenAmount` (≥ 1). The same id can go to several recipients. |
 
-In the confirmation, list each token id next to its recipient.
+NFT sends are EVM only; they are not supported on Solana. The wallet must own each token it sends. In the confirmation, list each token id next to its recipient.
 
-If a send fails with a delegation or policy error, the owner's wallet needs Smart Send re-enabled in Connect (an older EIP-7702 delegation or wallet policy is still in place). That is done by the owner at https://connect.quid.li, not through a tool.
+If a send fails with "Smart Send is disabled" or "No active delegation on chainId N", the wallet is not set up to send on that chain. The owner enables Smart Send, or signs a delegation for that chain, at https://connect.quid.li/smart-send. That is not done through a tool.
 
 ## Balances
 

@@ -1,7 +1,7 @@
 {
   "name": "quidli-connect",
   "displayName": "Quidli Connect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open payments for multiplayer agents. Resolve social handles to EVM and Solana wallets, read social reputation and EAS trust graphs, and prepare token or NFT sends on 12 chains.",
   "author": {
     "name": "Quidli",
