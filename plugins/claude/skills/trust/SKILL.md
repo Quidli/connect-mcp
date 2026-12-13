@@ -5,7 +5,7 @@ description: >
   "do I trust @handle", "who does X trust", "who trusts me", "add @handle to my trusted
   list", "vouch for", "attest", "revoke trust", or wants to build an allowlist for payouts.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Trust

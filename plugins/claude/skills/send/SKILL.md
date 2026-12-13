@@ -6,7 +6,7 @@ description: >
   contributors", "check my Connect balance", or wants to move tokens to people identified
   by X, Farcaster, Telegram, Discord, GitHub, email or phone.
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Smart Send
