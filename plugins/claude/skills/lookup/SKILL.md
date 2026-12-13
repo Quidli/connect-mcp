@@ -6,7 +6,7 @@ description: >
   "resolve this handle", "who is behind this wallet", or wants to see which accounts a
   person has linked on Connect.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Lookup
