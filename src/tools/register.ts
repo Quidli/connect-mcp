@@ -32,6 +32,28 @@ export const CONNECT_MCP_TOOL_NAMES = [
 ] as const;
 
 /**
+ * Tools offered in read-only mode (the hosted `/read` endpoint). None of them
+ * needs an API key, and none can move funds or write an attestation. A tool
+ * listed here must carry READ_ONLY; register.test.ts enforces it.
+ */
+export const CONNECT_MCP_READ_ONLY_TOOL_NAMES = [
+  'connect_get_price',
+  'connect_get_chains',
+  'connect_lookup',
+  'connect_lookup_exposed',
+  'connect_scores_batch',
+  'connect_scores_by_account',
+  'connect_scores_by_username',
+  'connect_trust_check',
+  'connect_trust_graph',
+] as const;
+
+export interface RegisterToolsOptions {
+  /** Register only CONNECT_MCP_READ_ONLY_TOOL_NAMES. Off by default. */
+  readOnly?: boolean;
+}
+
+/**
  * Tool annotations. `readOnlyHint` is load-bearing, not decorative: clients
  * auto-register Connect tools by it rather than by a hand-maintained allowlist,
  * so an unannotated tool is not offered to a model at all. A tool that can move
@@ -51,8 +73,19 @@ const SPENDS_FUNDS = {
   openWorldHint: true,
 } as const;
 
-export function registerTools(server: McpServer, client: ConnectClient): void {
-  server.registerTool(
+export function registerTools(server: McpServer, client: ConnectClient, options: RegisterToolsOptions = {}): void {
+  const readOnlyNames: ReadonlySet<string> = new Set(CONNECT_MCP_READ_ONLY_TOOL_NAMES);
+  // Same signature as server.registerTool. In read-only mode a tool outside the
+  // read-only list is never registered, so it is absent from tools/list and
+  // cannot be called.
+  const register = ((name: string, ...rest: unknown[]) => {
+    if (options.readOnly && !readOnlyNames.has(name)) {
+      return undefined;
+    }
+    return (server.registerTool as (...args: unknown[]) => unknown).call(server, name, ...rest);
+  }) as McpServer['registerTool'];
+
+  register(
     'connect_get_price',
     {
       title: 'Get x402 Prices',
@@ -63,7 +96,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
     async () => client.request({ method: 'GET', path: '/price', authenticated: false }),
   );
 
-  server.registerTool(
+  register(
     'connect_get_chains',
     {
       title: 'List Supported Chains',
@@ -74,7 +107,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
     async () => client.request({ method: 'GET', path: '/chains', authenticated: false }),
   );
 
-  server.registerTool(
+  register(
     'connect_lookup',
     {
       title: 'Resolve Handle to Wallet',
@@ -90,7 +123,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_lookup_exposed',
     {
       title: 'List Exposed Accounts',
@@ -106,7 +139,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_scores_batch',
     {
       title: 'Score Identities (Batch)',
@@ -122,7 +155,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_scores_by_account',
     {
       title: 'Score a Linked Account',
@@ -137,7 +170,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_scores_by_username',
     {
       title: 'Score a Connect Username',
@@ -152,7 +185,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_me',
     {
       title: 'Get My Connect Profile',
@@ -167,7 +200,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_drop',
     {
       title: 'Send Tokens (Smart Send)',
@@ -194,7 +227,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_drop_balance',
     {
       title: 'Check Smart Send Balance',
@@ -213,7 +246,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_trust_create',
     {
       title: 'Create Trust Attestation',
@@ -230,7 +263,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_trust_revoke',
     {
       title: 'Revoke Trust Attestation',
@@ -247,7 +280,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_trust_check',
     {
       title: 'Check Trust',
@@ -263,7 +296,7 @@ export function registerTools(server: McpServer, client: ConnectClient): void {
       }),
   );
 
-  server.registerTool(
+  register(
     'connect_trust_graph',
     {
       title: 'List Trust Edges',

@@ -8,6 +8,13 @@ import { resolveRequestHost } from './request-host.js';
 
 export { resolveRequestHost } from './request-host.js';
 
+/**
+ * Path of the read-only endpoint: same server, but only the tools in
+ * CONNECT_MCP_READ_ONLY_TOOL_NAMES. For clients and directories that must not
+ * be offered a tool that can move funds.
+ */
+export const CONNECT_MCP_READ_ONLY_PATH = '/read';
+
 export interface ConnectMcpMountOptions {
   baseUrl: string;
   env?: NodeJS.ProcessEnv;
@@ -161,15 +168,17 @@ export function mountConnectMcpHttp(router: IRouter, options: ConnectMcpMountOpt
   // Answered before the hosted gate on purpose: a preflight carries no body and
   // no key, so running it through the gate would spend anonymous quota on a
   // request that is not a tool call, and could answer it with a 429.
-  router.options('/', (_req: Request, res: Response) => {
+  const preflight = (_req: Request, res: Response) => {
     applyCorsHeaders(res);
     res.status(204).end();
-  });
+  };
+  router.options('/', preflight);
+  router.options(CONNECT_MCP_READ_ONLY_PATH, preflight);
 
   // Stateless mode: each request creates a fresh server+transport.
   // No in-memory session map, so Cloud Run restarts / multiple instances
   // never cause "Missing or invalid MCP session" errors.
-  router.all('/', async (req: Request, res: Response) => {
+  const handle = (readOnly: boolean) => async (req: Request, res: Response) => {
     normalizeAcceptHeader(req);
     applyCorsHeaders(res);
 
@@ -183,7 +192,7 @@ export function mountConnectMcpHttp(router: IRouter, options: ConnectMcpMountOpt
     }
 
     try {
-      const server = createMcpServer(createHostedClientConfig(gate.apiKey, baseUrl));
+      const server = createMcpServer(createHostedClientConfig(gate.apiKey, baseUrl), { readOnly });
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined, // stateless — no session tracking
         enableJsonResponse: true,
@@ -201,5 +210,9 @@ export function mountConnectMcpHttp(router: IRouter, options: ConnectMcpMountOpt
       console.error('MCP HTTP error:', message);
       sendJsonRpcError(res, 500, message);
     }
-  });
+  };
+
+  // Registered before '/' so the full tool set is never served on this path.
+  router.all(CONNECT_MCP_READ_ONLY_PATH, handle(true));
+  router.all('/', handle(false));
 }

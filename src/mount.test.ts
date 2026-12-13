@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { applyCorsHeaders, isConnectMcpHost, normalizeAcceptHeader, resolveEmbeddedApiBaseUrl } from './mount.js';
+import {
+  applyCorsHeaders,
+  CONNECT_MCP_READ_ONLY_PATH,
+  isConnectMcpHost,
+  mountConnectMcpHttp,
+  normalizeAcceptHeader,
+  resolveEmbeddedApiBaseUrl,
+} from './mount.js';
 
 describe('mount helpers', () => {
   it('detects default MCP hostnames', () => {
@@ -135,5 +142,36 @@ describe('normalizeAcceptHeader rewrites rawHeaders', () => {
     >[0];
     expect(() => normalizeAcceptHeader(req)).not.toThrow();
     expect(req.headers.accept).toBe(CANON);
+  });
+});
+
+describe('mountConnectMcpHttp routes', () => {
+  const mount = () => {
+    const calls: Array<{ method: string; path: string }> = [];
+    const record = (method: string) => (path: string) => {
+      calls.push({ method, path });
+    };
+    const router = { get: record('get'), options: record('options'), all: record('all') };
+    mountConnectMcpHttp(router as never, { baseUrl: 'http://127.0.0.1:3001', env: {} });
+    return calls;
+  };
+
+  it('serves the read-only endpoint at /read', () => {
+    expect(CONNECT_MCP_READ_ONLY_PATH).toBe('/read');
+    expect(mount()).toContainEqual({ method: 'all', path: '/read' });
+  });
+
+  it('keeps the full endpoint at /', () => {
+    expect(mount()).toContainEqual({ method: 'all', path: '/' });
+  });
+
+  it('registers /read before / so it never falls through to the full tool set', () => {
+    const all = mount().filter((c) => c.method === 'all').map((c) => c.path);
+    expect(all).toEqual(['/read', '/']);
+  });
+
+  it('answers preflight on both endpoints', () => {
+    const options = mount().filter((c) => c.method === 'options').map((c) => c.path);
+    expect(options.sort()).toEqual(['/', '/read']);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ConnectClient } from '../client.js';
-import { CONNECT_MCP_TOOL_NAMES, registerTools } from './register.js';
+import { CONNECT_MCP_READ_ONLY_TOOL_NAMES, CONNECT_MCP_TOOL_NAMES, registerTools } from './register.js';
 
 type ToolHandler = (args: Record<string, unknown>) => Promise<unknown>;
 type ToolAnnotations = { title?: string; readOnlyHint?: boolean; destructiveHint?: boolean };
@@ -228,6 +228,55 @@ describe('registerTools', () => {
 
     expect(writers.sort()).toEqual(['connect_drop', 'connect_trust_create', 'connect_trust_revoke'].sort());
     expect(annotations.get('connect_drop')!.destructiveHint).toBe(true);
+  });
+
+  describe('read-only mode', () => {
+    const SPEND_TOOLS = ['connect_drop', 'connect_trust_create', 'connect_trust_revoke'];
+
+    it('is off by default: the full tool set is unchanged', () => {
+      const { server, handlers } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient);
+
+      expect(handlers.size).toBe(14);
+      for (const name of SPEND_TOOLS) {
+        expect(handlers.has(name), `${name} missing from the default set`).toBe(true);
+      }
+    });
+
+    it('registers exactly the read-only list', () => {
+      const { server, handlers } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
+
+      expect([...handlers.keys()].sort()).toEqual([...CONNECT_MCP_READ_ONLY_TOOL_NAMES].sort());
+      expect(handlers.size).toBe(9);
+    });
+
+    it('never registers a tool that spends funds or needs a key', () => {
+      const { server, handlers } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
+
+      for (const name of [...SPEND_TOOLS, 'connect_me', 'connect_drop_balance']) {
+        expect(handlers.has(name), `${name} must not be offered read-only`).toBe(false);
+      }
+    });
+
+    it('only lists tools annotated readOnlyHint', () => {
+      const { server, annotations } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient);
+
+      for (const name of CONNECT_MCP_READ_ONLY_TOOL_NAMES) {
+        expect(annotations.get(name)?.readOnlyHint, `${name} is listed read-only but not annotated`).toBe(true);
+      }
+    });
+
+    it('still calls the same API as the full set', async () => {
+      const { server, handlers } = createMockServer();
+      const request = vi.fn().mockResolvedValue({ content: [] });
+      registerTools(server, { request } as unknown as ConnectClient, { readOnly: true });
+
+      await handlers.get('connect_get_chains')!({});
+      expect(request).toHaveBeenCalledWith({ method: 'GET', path: '/chains', authenticated: false });
+    });
   });
 
   it('keeps connect_drop_balance read-only despite its /drop path', () => {
