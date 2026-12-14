@@ -89,7 +89,7 @@ Then ask your agent:
 ```
 <!-- connect-example:end -->
 
-Resolves across GitHub, X, Telegram, Discord, LinkedIn, Farcaster, email and phone — and generates a wallet for people who have never used Quidli.
+Resolves across GitHub, X, Telegram, Discord, LinkedIn, Farcaster, Bluesky, email and phone — and generates a wallet for people who have never used Quidli.
 
 Then score what you find: `connect_scores_batch` returns onchain reputation for a batch of identities.
 
