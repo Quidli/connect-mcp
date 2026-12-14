@@ -88,6 +88,25 @@ export const lookupExposedInputSchema = {
   ),
 };
 
+/**
+ * Read-only mode (`/read`): the recipient is a social identity or a Connect
+ * username. A wallet address is not accepted there, so the tool cannot be used
+ * to go from an address to the person behind it.
+ */
+const readOnlyExposureRecipientSchema = z
+  .object({
+    type: z.enum([...lookupSocialTypeSchema.options, 'username']),
+    id: z.string().optional(),
+    username: z.string().optional(),
+  })
+  .passthrough();
+
+export const lookupExposedReadOnlyInputSchema = {
+  recipient: readOnlyExposureRecipientSchema.describe(
+    'Social identity or Connect username whose exposed linked accounts and Connect profile should be listed',
+  ),
+};
+
 export const scoresBatchInputSchema = {
   users: z.array(linkedAccountSchema).min(1).describe('Users to fetch scores for'),
   filter: z

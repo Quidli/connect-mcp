@@ -1,51 +1,42 @@
 ---
 name: lookup
 description: >
-  Resolve a social handle to its EVM and Solana wallets with Quidli. Use when the
+  Read the public Connect profile behind a social handle with Quidli: the accounts
+  a person has linked and the EVM and Solana wallets they have exposed. Use when the
   user asks to "look up" someone, "find the wallet for @handle", "what's X's address",
-  "resolve this handle", "who is behind this wallet", or wants to see which accounts a
-  person has linked on Connect.
+  "resolve this handle", or wants to see which accounts a person has linked on Connect.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Lookup
 
-Resolve people to wallets, or show what a person has made public on Connect.
+Show what a person has made public on Connect, starting from a social handle or a Connect username.
 
-## Pick the tool
+## The tool
 
-| The user wants | Tool |
-| --- | --- |
-| The wallet for one or more handles | `connect_lookup` |
-| Everything a person has exposed: linked accounts, profile, wallets | `connect_lookup_exposed` |
-| To start from a wallet address or a Connect username | `connect_lookup_exposed` (types `wallet`, `username`) |
+`connect_lookup_exposed` is the only lookup tool in this plugin. It returns the platforms a person has exposed on Connect, with their profile, social reputation and wallet addresses.
+
+- It reads. It does not create a wallet, an account or anything else.
+- It starts from a person's handle. It does not accept a wallet address, so it cannot be used to find out who is behind an address. If the user asks for that, say this plugin does not do it.
 
 ## Write the identity
 
-Each identity is an object with a `type` and exactly one of `username` or `id`. Sending both, or neither, is rejected.
+The recipient is an object with a `type` and exactly one of `username` or `id`. Sending both, or neither, is rejected.
 
-- `type`: `twitter` (X), `farcaster`, `telegram`, `discord`, `github`, `linkedin`, `slack`, `email`, `phone`. `connect_lookup_exposed` also takes `wallet` and `username` (a Connect username).
+- `type`: `twitter` (X), `farcaster`, `telegram`, `discord`, `github`, `linkedin`, `slack`, `email`, `phone`, or `username` (a Connect username).
 - Handles go in `username`, without the leading `@`.
 - `slack` accepts `id` only (the Slack user id).
 - `linkedin` has no handle form: `username` must be the email on the LinkedIn account, and `id` is the LinkedIn subject id.
-- Numeric platform ids, email addresses, phone numbers in E.164 format (`+33605050505`), wallet addresses and Connect usernames (`type: "username"`) go in `id`. A Connect username in `username` is rejected.
+- Numeric platform ids, email addresses, phone numbers in E.164 format (`+33605050505`) and Connect usernames (`type: "username"`) go in `id`. A Connect username in `username` is rejected.
 - Never guess the platform. If the user gives a bare handle with no platform, ask which one. A handle on X and the same handle on GitHub are different people until proven otherwise.
-
-## Know the side effect before calling
-
-`connect_lookup` creates a wallet for any recipient who does not have one yet. It costs the caller nothing, but it is not a no-op for the recipient. So:
-
-- Look up only identities the user named. Do not invent test handles.
-- For a bulk list (more than about 10), state how many identities will be resolved before calling.
-- To inspect without provisioning, use `connect_lookup_exposed`.
 
 ## Handle the response
 
-- `status: processing` means the wallet is still being created. Retry the same payload after a short wait. If it is still processing after a few tries, report it as pending.
-- `connect_lookup_exposed` takes one recipient per call. If it answers that the identifier is ambiguous (several users match), ask the user for a more specific identity.
-- For `connect_lookup`, batch all identities into one call, up to 250 per call. Do not loop one by one.
-- A completed response has `results` and, when some identities could not be resolved, a `failed` list. One failure does not fail the others. Report each on its own line.
+- The tool takes one recipient per call. For several people, make one call each and look up only the identities the user named.
+- An empty result (no profile, no accounts) means the person has no public Connect profile. Say so plainly. Do not retry with guessed handles.
+- If it answers that the identifier is ambiguous (several users match), ask the user for a more specific identity.
+- A payment-required answer means the profile owner charges for lookups. This plugin cannot pay; report it and stop.
 
 ## Present the result
 
@@ -53,7 +44,7 @@ Lead with the answer. One line per person for a single lookup:
 
 > **@alice** on X → EVM `0x12ab…9f3c` · Solana `7xKX…sAsU`
 
-Use a table for three or more people, with columns: Identity, EVM wallet, Solana wallet, Status.
+Use a table for three or more people, with columns: Identity, Linked accounts, EVM wallet, Solana wallet.
 
 - Shorten addresses in prose (`0x12ab…9f3c`), and give the full address in a code block when the user is going to copy it.
 - The EVM wallet is used on every EVM chain. The Solana wallet is used only on Solana. Never offer one in place of the other.

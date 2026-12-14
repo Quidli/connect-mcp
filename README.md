@@ -119,8 +119,6 @@ Zero local setup. Lookup, scores, and price work without an API key (shared anon
 
 Send the key as the `x-api-key` header, or as `Authorization: Bearer <key>` for clients that only offer a bearer token. If both are sent, `x-api-key` wins.
 
-**Read-only endpoint.** `https://mcp.connect.quid.li/read` is the same server with only the nine read tools: lookup, exposed accounts, scores, trust check and graph, chains, and price. It offers no tool that needs a key, sends funds, or writes an attestation. Use it where an agent must not be given payment tools.
-
 ### Claude Code
 
 ```bash

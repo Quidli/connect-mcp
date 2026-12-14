@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ConnectClient } from '../client.js';
 import { CONNECT_MCP_READ_ONLY_TOOL_NAMES, CONNECT_MCP_TOOL_NAMES, registerTools } from './register.js';
@@ -17,7 +18,11 @@ function createMockServer(): {
   handlers: Map<string, ToolHandler>;
   annotations: Map<string, ToolAnnotations>;
   titles: Map<string, string | undefined>;
+  schemas: Map<string, unknown>;
+  descriptions: Map<string, string | undefined>;
 } {
+  const schemas = new Map<string, unknown>();
+  const descriptions = new Map<string, string | undefined>();
   const handlers = new Map<string, ToolHandler>();
   const annotations = new Map<string, ToolAnnotations>();
   const titles = new Map<string, string | undefined>();
@@ -26,9 +31,11 @@ function createMockServer(): {
       handlers.set(name, handler);
       annotations.set(name, config.annotations ?? {});
       titles.set(name, config.title);
+      schemas.set(name, config.inputSchema);
+      descriptions.set(name, config.description);
     }),
   } as unknown as McpServer;
-  return { server, handlers, annotations, titles };
+  return { server, handlers, annotations, titles, schemas, descriptions };
 }
 
 describe('registerTools', () => {
@@ -248,7 +255,40 @@ describe('registerTools', () => {
       registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
 
       expect([...handlers.keys()].sort()).toEqual([...CONNECT_MCP_READ_ONLY_TOOL_NAMES].sort());
-      expect(handlers.size).toBe(9);
+      expect(handlers.size).toBe(8);
+    });
+
+    it('leaves out connect_lookup, which provisions a wallet for a recipient who has none', () => {
+      const { server, handlers } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
+
+      expect(handlers.has('connect_lookup')).toBe(false);
+      expect(handlers.has('connect_lookup_exposed')).toBe(true);
+    });
+
+    it('does not accept a wallet address in connect_lookup_exposed', () => {
+      const exposedSchema = (readOnly: boolean) => {
+        const { server, schemas } = createMockServer();
+        registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly });
+        return z.object(schemas.get('connect_lookup_exposed') as z.ZodRawShape);
+      };
+      const wallet = { recipient: { type: 'wallet', id: '0x503a04D04E00d9b0C0898e2D7A16B857BE6cdAF0' } };
+      const handle = { recipient: { type: 'twitter', username: 'alice' } };
+      const connectUser = { recipient: { type: 'username', id: 'alice' } };
+
+      expect(exposedSchema(true).safeParse(wallet).success).toBe(false);
+      expect(exposedSchema(true).safeParse(handle).success).toBe(true);
+      expect(exposedSchema(true).safeParse(connectUser).success).toBe(true);
+      // The full server is unchanged.
+      expect(exposedSchema(false).safeParse(wallet).success).toBe(true);
+    });
+
+    it('does not mention wallet input in the read-only connect_lookup_exposed description', () => {
+      const { server, descriptions } = createMockServer();
+      registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
+
+      expect(descriptions.get('connect_lookup_exposed')).toContain('a wallet address is not accepted');
+      expect(descriptions.get('connect_lookup_exposed')).not.toContain('exposed wallet');
     });
 
     it('never registers a tool that spends funds or needs a key', () => {

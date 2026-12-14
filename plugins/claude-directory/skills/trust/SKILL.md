@@ -5,7 +5,7 @@ description: >
   "does X trust @handle", "who does X trust", "who trusts this account", "is @handle in
   this trust graph", or wants to check a list of handles against a trust graph.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Trust

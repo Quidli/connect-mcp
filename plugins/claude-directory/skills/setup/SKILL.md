@@ -5,7 +5,7 @@ description: >
   can this plugin do", "which chains are supported", "can I pay or send with this",
   or when a Quidli tool call fails.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Setup and status
@@ -16,13 +16,12 @@ A read-only connection to Quidli Connect, at `https://mcp.connect.quid.li/read`.
 
 | Tool | What it does |
 | --- | --- |
-| `connect_lookup` | Resolve social handles to EVM and Solana wallets |
-| `connect_lookup_exposed` | Show the accounts a person has made public on Connect |
+| `connect_lookup_exposed` | Show the accounts and wallets a person has made public on Connect, from a handle or Connect username |
 | `connect_scores_by_account`, `connect_scores_by_username`, `connect_scores_batch` | Read social reputation |
 | `connect_trust_check`, `connect_trust_graph` | Read trust graphs |
 | `connect_get_chains`, `connect_get_price` | List supported chains and reference prices |
 
-There is no tool here that sends funds, reads a balance, or writes an attestation.
+There is no tool here that sends funds, reads a balance, writes an attestation, or creates a wallet.
 
 ## Run a status check
 

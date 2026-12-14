@@ -1,8 +1,8 @@
 {
   "name": "quidli",
   "displayName": "Quidli",
-  "version": "1.0.1",
-  "description": "Identity, reputation and trust for agents, by social handle. Agents resolve handles to EVM and Solana wallets and check social reputation and onchain trust graphs. Read-only: no tool in this plugin moves funds.",
+  "version": "1.0.2",
+  "description": "Identity, reputation and trust for agents, by social handle. Agents read the public Connect profile behind a handle, with its linked accounts and wallets, and check social reputation and onchain trust graphs. Read-only: no tool in this plugin sends funds, writes onchain or creates a wallet.",
   "author": {
     "name": "Quidli",
     "email": "hey@quid.li",
@@ -16,7 +16,7 @@
   "license": "MIT",
   "keywords": [
     "identity",
-    "wallet-lookup",
+    "identity-lookup",
     "reputation",
     "trust-graph",
     "attestations",

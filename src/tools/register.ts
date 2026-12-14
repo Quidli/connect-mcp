@@ -4,6 +4,7 @@ import {
   dropBalanceInputSchema,
   dropInputSchema,
   lookupExposedInputSchema,
+  lookupExposedReadOnlyInputSchema,
   lookupInputSchema,
   scoresBatchInputSchema,
   scoresByAccountInputSchema,
@@ -33,13 +34,14 @@ export const CONNECT_MCP_TOOL_NAMES = [
 
 /**
  * Tools offered in read-only mode (the hosted `/read` endpoint). None of them
- * needs an API key, and none can move funds or write an attestation. A tool
- * listed here must carry READ_ONLY; register.test.ts enforces it.
+ * needs an API key, and none can move funds, write an attestation or create
+ * anything. A tool listed here must carry READ_ONLY; register.test.ts enforces
+ * it. `connect_lookup` is left out on purpose: it provisions a wallet for a
+ * recipient who has none, which is a write.
  */
 export const CONNECT_MCP_READ_ONLY_TOOL_NAMES = [
   'connect_get_price',
   'connect_get_chains',
-  'connect_lookup',
   'connect_lookup_exposed',
   'connect_scores_batch',
   'connect_scores_by_account',
@@ -127,8 +129,14 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
     'connect_lookup_exposed',
     {
       title: 'List Exposed Accounts',
-      description: 'List platforms a recipient has exposed on Connect, with enriched profile, scores, and wallet addresses. Recipient may be a social account, an exposed wallet (EVM/Solana/smart wallet), or a Connect username. May require x402 payment when the profile owner charges for lookups.',
-      inputSchema: lookupExposedInputSchema,
+      description: options.readOnly
+        ? 'List platforms a recipient has exposed on Connect, with enriched profile, scores, and wallet addresses. Recipient is a social account or a Connect username; a wallet address is not accepted. Returns a payment-required error when the profile owner charges for lookups.'
+        : 'List platforms a recipient has exposed on Connect, with enriched profile, scores, and wallet addresses. Recipient may be a social account, an exposed wallet (EVM/Solana/smart wallet), or a Connect username. May require x402 payment when the profile owner charges for lookups.',
+      // Typed as the full schema so the handler signature stays the same; at
+      // runtime the read-only schema is the one that validates the input.
+      inputSchema: options.readOnly
+        ? (lookupExposedReadOnlyInputSchema as unknown as typeof lookupExposedInputSchema)
+        : lookupExposedInputSchema,
       annotations: { title: 'List Exposed Accounts', ...READ_ONLY },
     },
     async ({ recipient }) =>
