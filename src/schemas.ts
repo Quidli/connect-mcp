@@ -10,6 +10,7 @@ const lookupSocialTypeSchema = z.enum([
   'github',
   'linkedin',
   'slack',
+  'bluesky',
 ]);
 
 const recipientTypeSchema = z.enum([
@@ -28,6 +29,7 @@ const dropSocialTypeSchema = z.enum([
   'farcaster',
   'twitter',
   'github',
+  'bluesky',
 ]);
 
 const dropRecipientTypeSchema = z.enum([...dropSocialTypeSchema.options, 'wallet']);
@@ -137,6 +139,7 @@ export const scoresByAccountInputSchema = {
     'github',
     'linkedin',
     'slack',
+    'bluesky',
   ]),
   identifier: z.string().min(1),
 };
@@ -169,7 +172,7 @@ export const dropInputSchema = {
     .array(dropRecipientSchema)
     .min(1)
     .describe(
-      'Wallet or social recipients (all wallet or all social, no mix). Social types: email, phone, telegram, discord, farcaster, twitter, github (numeric id or username). linkedin and slack are not supported — use connect_lookup first, then type wallet. Optional amountInWei per recipient uses the same smallest-unit rules as amountInWeiPerRecipient. On EVM, wallet ids are 0x addresses; on Solana, base58 pubkeys. Social lookup payouts use ethWalletAddress on EVM and solWalletAddress on Solana.',
+      'Wallet or social recipients (all wallet or all social, no mix). Social types: email, phone, telegram, discord, farcaster, twitter, github (numeric id or username), bluesky (DID or handle). linkedin and slack are not supported — use connect_lookup first, then type wallet. Optional amountInWei per recipient uses the same smallest-unit rules as amountInWeiPerRecipient. On EVM, wallet ids are 0x addresses; on Solana, base58 pubkeys. Social lookup payouts use ethWalletAddress on EVM and solWalletAddress on Solana.',
     ),
   amountInWeiPerRecipient: z
     .string()
