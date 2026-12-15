@@ -31,6 +31,13 @@ export function mapHttpError(
       return authMode === 'api-key'
         ? `Payment required (${detail}). Set CONNECT_API_KEY or use local stdio with EVM_PRIVATE_KEY for x402.`
         : `Payment failed (${detail}). Ensure your wallet has USDC on the expected network and EVM_PRIVATE_KEY is correct.`;
+    case 403: {
+      // API key restrictions: keep the machine-readable code and details so the agent can act on them.
+      const code = body && typeof body === 'object' && 'code' in body ? String((body as { code: unknown }).code) : null;
+      const details = body && typeof body === 'object' && 'details' in body ? (body as { details: unknown }).details : undefined;
+      if (!code) return `Forbidden: ${detail}`;
+      return `${code}: ${detail}${details === undefined ? '' : ` ${JSON.stringify(details)}`}. Manage API keys at https://connect.quid.li`;
+    }
     case 404:
       return detail;
     case 504:

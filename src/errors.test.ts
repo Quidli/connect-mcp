@@ -27,6 +27,21 @@ describe('mapHttpError', () => {
     expect(msg).not.toContain('secret-key');
   });
 
+  it('keeps the API key restriction code and details on 403', () => {
+    const msg = mapHttpError(403, {
+      statusCode: 403,
+      code: 'API_KEY_SPEND_LIMIT_EXCEEDED',
+      message: 'API key spend limit exceeded',
+      details: { windowSeconds: 3600, retryAfterSeconds: 120 },
+    });
+    expect(msg).toContain('API_KEY_SPEND_LIMIT_EXCEEDED');
+    expect(msg).toContain('"retryAfterSeconds":120');
+  });
+
+  it('maps a 403 without code to a plain forbidden message', () => {
+    expect(mapHttpError(403, { message: 'Nope' })).toBe('Forbidden: Nope');
+  });
+
   it('maps 402 to api-key guidance', () => {
     expect(mapHttpError(402, { message: 'Payment Required' }, 'api-key')).toContain(
       'CONNECT_API_KEY',

@@ -56,6 +56,12 @@ If the balance does not cover the total or gas is missing, say so here and do no
 - `201`: submitted. Report `status` (`success`, `partial` or `failed`), `transferHash`, and any `failedRecipients`.
 - `202`: some recipients are still being provisioned and nothing was sent. Retry **with the same `idempotencyKey`** after a short wait. If it is still `202` after a few tries, report what is pending.
 - `409`: this key was already used. Read the status in the message and report it. Do not send again.
+- `403`: the user's API key refused the send. Nothing was saved or sent. Read `code`:
+  - `API_KEY_READ_ONLY`: this key cannot send.
+  - `API_KEY_TOKEN_NOT_ALLOWED`: this token on this chain is not allowed for the key.
+  - `API_KEY_RECIPIENT_NOT_ALLOWED`: `details.recipients` are outside the key's recipient list.
+  - `API_KEY_SPEND_LIMIT_EXCEEDED`: the send would go over a spending cap. `details` gives `windowSeconds`, `maxAmount`, `usedAmount`, `requestedAmount` (smallest units) and `retryAfterSeconds` (`null` = it can never fit). Report it. Do not retry before that delay, and do not split or change the send without asking.
+  Never change token, chain or recipients to get around a restriction. The user manages their keys at connect.quid.li.
 - `400` errors to recognise:
   - "Some recipients could not be resolved", with a `failed` list: nothing was sent. Offer `ignoreFailedRecipients`.
   - "Some recipients are outside the trust graph": the `require` trust filter stopped the send.
