@@ -7,12 +7,12 @@
   "suggestedPrompts": [
     "Show my Quidli Connect profile, scores, and linked accounts",
     "Resolve a GitHub or Telegram handle to a wallet and check its reputation score",
-    "Check my USDC balances across supported chains and send a Smart Send drop"
+    "Check my Agent wallet USDC balances across supported chains and send a payout"
   ],
   "author": {
     "name": "Quidli",
     "url": "https://quidli.xyz"
   },
-  "homepage": "https://connect.quid.li",
+  "homepage": "https://connect.quidli.xyz",
   "repository": "https://github.com/Quidli/connect-mcp"
 }

@@ -33,11 +33,11 @@ Or, in Claude, upload a zip of this folder under **Customize → Plugins**.
 
 The connector runs without an API key. Lookups, social reputation, trust reads and the chain list work out of the box.
 
-Smart Send, balances, your own profile and trust writes need a [Connect API key](https://connect.quid.li), which this plugin does not carry. To use them, configure the Connect server with your key as described in the [main README](https://github.com/Quidli/connect-mcp#readme). Until then those tools answer "API key missing".
+Sends, balances, your own profile and trust writes need a [Connect API key](https://connect.quidli.xyz/developers) (created on the Developers page), which this plugin does not carry. Sending also needs **Payments** turned on and a funded Agent wallet; trust writes need **Trust**. To use them, configure the Connect server with your key as described in the [main README](https://github.com/Quidli/connect-mcp#readme). Until then those tools answer "API key missing".
 
 ## Human in the loop
 
-Sends and trust writes are irreversible onchain actions. The skills require Claude to show the recipients, amount, token, chain and total, and to wait for an explicit yes, before any send or attestation. Connect also has onchain limits for sends that run through a delegation: when signing one on an EVM chain, the wallet owner can optionally cap the amount per transfer for a token, restrict the recipients and set an expiry. Those limits bind only sends executed through that delegation. They are per transfer, not a cap on total spend, and they do not apply to sends that use Smart Send or to Solana sends.
+Sends and trust writes are irreversible onchain actions. The skills require Claude to show the recipients, amount, token, chain and total, and to wait for an explicit yes, before any send or attestation. Connect also has onchain limits for sends that run through an onchain rule (an EIP-7702 delegation, added under **Onchain rules** on the Agents page): when signing one on an EVM chain, the wallet owner can optionally cap the amount per transfer for a token, restrict the recipients and set an expiry. Those limits bind only sends executed through that delegation. They are per transfer, not a cap on total spend, and they do not apply to sends made through **Payments**, or to Solana sends.
 
 ## Supported chains
 
@@ -45,7 +45,7 @@ Ethereum, Base, Polygon, OP Mainnet, Arbitrum One, Avalanche, World Chain, Arc, 
 
 ## Links
 
-- Connect: https://connect.quid.li
+- Connect: https://connect.quidli.xyz
 - Server source and docs: https://github.com/Quidli/connect-mcp
 - Issues: https://github.com/Quidli/connect-mcp/issues
 - Privacy policy: https://quidli.xyz/privacy

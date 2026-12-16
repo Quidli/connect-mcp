@@ -5,7 +5,7 @@ description: >
   "do I trust @handle", "who does X trust", "who trusts me", "add @handle to my trusted
   list", "vouch for", "attest", "revoke trust", or wants to build an allowlist for payouts.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Trust
@@ -30,7 +30,7 @@ Trust on Connect is a set of one-way attestations: "A trusts B, at level N, in c
 
 `connect_trust_create` and `connect_trust_revoke` change onchain state. Follow these steps every time.
 
-1. **Check prerequisites.** Writes need an API key, the Smart Send attestation signer enrolled, and ETH on Base for gas. If a call answers that the API key is missing or required, stop and point to the setup skill.
+1. **Check prerequisites.** Writes need an API key, **Trust** turned on at https://connect.quidli.xyz/agents, and ETH on Base in the Agent wallet for gas. If a call answers that the API key is missing or required, stop and point to the setup skill.
 2. **Collect the fields.** `to` (up to 50 identities), `level` (1–100), optional `context` (64 chars max), optional `expiresIn` in seconds (10 years at most). Convert human durations ("30 days" → `2592000`) and show the conversion.
 3. **Never pick the level.** If the user did not give one, ask. Level is their judgement, not a default.
 4. **Confirm before sending.** Show exactly what will be written and wait for a clear yes:
@@ -45,7 +45,7 @@ Trust on Connect is a set of one-way attestations: "A trusts B, at level N, in c
    - `active` with `created: false`: an identical attestation (same level and context) already existed. Say that nothing new was written.
    - `processing`: the recipient's wallet is still being set up. List these separately and offer to retry.
 
-If a write fails with "Trust attestations are disabled", the attestation signer is not registered: the owner re-enables Smart Send at https://connect.quid.li/smart-send.
+If a write fails with "Trust attestations are disabled", the attestation signer is not registered: the owner turns on **Trust** at https://connect.quidli.xyz/agents. Turning on **Payments** does not add it.
 
 For a revoke, confirm scope first: with no `context`, every attestation from the owner to that identity is revoked. Each attestation is revoked in its own transaction, and the response lists the `uids` and `txHashes`.
 
@@ -57,4 +57,4 @@ For a revoke, confirm scope first: with no `context`, every attestation from the
 
 ## Use with payouts
 
-Smart Send can restrict a payout to the sender's graph. That option lives in the send skill (`trustFilter`). Mention it when the user is building an allowlist for payments.
+A send can restrict a payout to the sender's graph. That option lives in the send skill (`trustFilter`). Mention it when the user is building an allowlist for payments.

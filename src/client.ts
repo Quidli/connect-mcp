@@ -12,7 +12,7 @@ export interface ConnectRequestOptions {
   method: HttpMethod;
   path: string;
   authenticated?: boolean;
-  /** Fail before calling the API when CONNECT_API_KEY is unset (Smart Send /me). */
+  /** Fail before calling the API when CONNECT_API_KEY is unset (drop, balance, /me, trust writes). */
   requireApiKey?: boolean;
   body?: unknown;
   query?: Record<string, string | undefined>;
@@ -43,7 +43,7 @@ export class ConnectClient {
 
     if (options.requireApiKey && !this.config.apiKey) {
       return errorResult(
-        'This tool requires CONNECT_API_KEY. Get a key at https://connect.quid.li (Enable API access). x402 wallet auth is not supported for this action.',
+        'This tool requires CONNECT_API_KEY. Get a key at https://connect.quidli.xyz/developers. x402 wallet auth is not supported for this action.',
       );
     }
 

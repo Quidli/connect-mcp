@@ -15,4 +15,4 @@ npx -y @anthropic-ai/mcpb pack
 
 1. Open **Claude Desktop → Settings → Extensions → Advanced settings → Install Extension...**
 2. Select the generated `.mcpb` file.
-3. *(Optional)* Enter your [Connect API key](https://connect.quid.li) when prompted to enable `connect_me`, Smart Send (`connect_drop`), and trust writes.
+3. *(Optional)* Enter your [Connect API key](https://connect.quidli.xyz) when prompted to enable `connect_me`, payouts (`connect_drop`), and trust writes. Payouts also need **Payments** and a funded Agent wallet on the [Agents page](https://connect.quidli.xyz/agents).

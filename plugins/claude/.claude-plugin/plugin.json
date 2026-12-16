@@ -1,14 +1,14 @@
 {
   "name": "quidli-connect",
   "displayName": "Quidli Connect",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Agentic payments by social handle. Agents resolve handles to EVM and Solana wallets and check social reputation and onchain trust graphs. With a Connect API key, they can also prepare token and NFT sends on 12 chains.",
   "author": {
     "name": "Quidli",
     "email": "hey@quid.li",
     "url": "https://quidli.xyz"
   },
-  "homepage": "https://connect.quid.li",
+  "homepage": "https://connect.quidli.xyz",
   "documentationUrl": "https://github.com/Quidli/connect-mcp#readme",
   "supportUrl": "https://github.com/Quidli/connect-mcp/issues",
   "privacyPolicyUrl": "https://quidli.xyz/privacy",

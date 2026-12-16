@@ -54,7 +54,7 @@ export function validateRequestApiKey(
     return {
       ok: false,
       message:
-        'Missing API key. Send it as the x-api-key header or as Authorization: Bearer <key>. Get a key at https://connect.quid.li (Enable API access).',
+        'Missing API key. Send it as the x-api-key header or as Authorization: Bearer <key>. Get a key at https://connect.quidli.xyz/developers.',
     };
   }
 

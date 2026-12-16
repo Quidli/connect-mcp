@@ -6,7 +6,7 @@ description: >
   list", "filter out bots", or wants to rank or gate a group of handles before paying or
   trusting them.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Reputation

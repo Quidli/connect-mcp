@@ -93,7 +93,7 @@ Resolves across GitHub, X, Telegram, Discord, LinkedIn, Farcaster, Bluesky, emai
 
 Then score what you find: `connect_scores_batch` returns onchain reputation for a batch of identities.
 
-Lookup, scores, trust reads, and price run without a key under a shared anonymous quota. Add a [Connect API key](https://connect.quid.li) for higher limits, your own profile (`connect_me`), and Smart Send.
+Lookup, scores, trust reads, and price run without a key under a shared anonymous quota. Add a [Connect API key](https://connect.quidli.xyz) for higher limits, your own profile (`connect_me`), and payouts from your Agent wallet (`connect_drop`).
 
 ---
 
@@ -109,13 +109,13 @@ Lookup, scores, trust reads, and price run without a key under a shared anonymou
 | **Limitations** | Cannot use x402 / wallet auth — do **not** send a private key to the hosted endpoint | x402 mode needs USDC on Base (mainnet `8453`); `connect_drop` requires an API key          |
 
 
-Get a Connect API key at [connect.quid.li](https://connect.quid.li) → **Enable API access** for higher limits, `connect_me`, and Smart Send.
+Get a Connect API key on the [Developers page](https://connect.quidli.xyz/developers). The key gives higher limits and `connect_me`. To send, also turn on **Payments** and fund your Agent wallet: see [Before you send](#before-you-send).
 
 ---
 
 ## Hosted
 
-Zero local setup. Lookup, scores, and price work without an API key (shared anonymous quota). Add a key for higher limits, your profile (`connect_me`), and Smart Send.
+Zero local setup. Lookup, scores, and price work without an API key (shared anonymous quota). Add a key for higher limits, your profile (`connect_me`), and payouts.
 
 Send the key as the `x-api-key` header, or as `Authorization: Bearer <key>` for clients that only offer a bearer token. If both are sent, `x-api-key` wins.
 
@@ -147,7 +147,7 @@ Merge this into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) un
 }
 ```
 
-Optional — higher limits and Smart Send:
+Optional: higher limits and payouts:
 
 ```json
 "quidli-connect": {
@@ -233,7 +233,7 @@ Or edit `~/.gemini/config/mcp_config.json` (global) or `<workspace>/.agents/mcp_
 }
 ```
 
-Optional — higher limits and Smart Send:
+Optional: higher limits and payouts:
 
 ```json
 "quidli-connect": {
@@ -296,7 +296,7 @@ Add the block to `.cursor/mcp.json` (project) or your global MCP settings.
 
 Or pack [`plugins/claude-desktop/`](./plugins/claude-desktop/) with `npx -y @anthropic-ai/mcpb pack` and install the `.mcpb` bundle under **Settings → Extensions → Advanced settings → Install Extension...** for a branded card with a built-in `Connect API Key` field.
 
-Or install the Claude plugin from [`plugins/claude/`](./plugins/claude/), which pairs the hosted connector with five workflow skills (lookup, reputation, trust, send and setup). In Claude Code run `/plugin install quidli-connect --marketplace Quidli/connect-mcp`; in Claude, upload a zip of the folder under **Customize → Plugins**. The plugin's connector is keyless, so Smart Send still needs a server configured with your API key as shown above.
+Or install the Claude plugin from [`plugins/claude/`](./plugins/claude/), which pairs the hosted connector with five workflow skills (lookup, reputation, trust, send and setup). In Claude Code run `/plugin install quidli-connect --marketplace Quidli/connect-mcp`; in Claude, upload a zip of the folder under **Customize → Plugins**. The plugin's connector is keyless, so payouts still need a server configured with your API key as shown above.
 
 ### Google Antigravity
 
@@ -367,7 +367,7 @@ The MCP process starts without `CONNECT_API_KEY` or `EVM_PRIVATE_KEY`. `connect_
 
 If both `CONNECT_API_KEY` and `EVM_PRIVATE_KEY` are set, the API key is used.
 
-Credentials are optional in local mode. Without either variable, lookup/scores still work when the API does not charge x402. `connect_me` and Smart Send tools require `CONNECT_API_KEY`.
+Credentials are optional in local mode. Without either variable, lookup/scores still work when the API does not charge x402. `connect_me`, the payout tools and trust writes require `CONNECT_API_KEY`.
 
 ---
 
@@ -480,7 +480,7 @@ World Chain Sepolia (`4801`) is also listed, as a testnet.
 Every MCP tool is a thin wrapper over the Connect API, so you can call it directly from a bot, a backend or a script — no MCP client needed.
 
 - Base URL: `https://api.connect.quid.li`
-- Interactive reference: [connect.quid.li/docs](https://connect.quid.li/docs)
+- Interactive reference: [connect.quidli.xyz/docs](https://connect.quidli.xyz/docs)
 - OpenAPI spec: [api.connect.quid.li/openapi.json](https://api.connect.quid.li/openapi.json)
 
 Resolve a handle to a wallet:
@@ -491,7 +491,7 @@ curl -X POST https://api.connect.quid.li/lookup \
   -d '{"recipients":[{"type":"github","username":"justinquidli"}]}'
 ```
 
-That call works without a key. Add an `x-api-key` header with your [Connect API key](https://connect.quid.li) for higher limits and to send tokens (`POST /drop`).
+That call works without a key. Add an `x-api-key` header with your [Connect API key](https://connect.quidli.xyz) for higher limits and to send tokens (`POST /drop`).
 
 | REST endpoint | MCP tool |
 | ------------- | -------- |
@@ -517,8 +517,8 @@ The trust endpoints (`/trust`, `/trust/check`, `/trust/graph/...`) are in the re
 | `connect_scores_by_account`  | Scores for one linked account                             |
 | `connect_scores_by_username` | Scores by Connect username                                |
 | `connect_me`                 | API key owner profile, scores, and linked accounts — **API key only** |
-| `connect_drop`               | Smart Send (EVM batch, Solana SOL/SPL, or ERC-721/ERC-1155 NFTs); accepts `trustFilter` to gate recipients by trust graph — **API key only** |
-| `connect_drop_balance`       | Smart Send wallet balances on a chain — **API key only**. Token coverage varies by chain, see [Supported chains](#supported-chains) |
+| `connect_drop`               | Send tokens or NFTs from your Agent wallet (EVM batch, Solana SOL/SPL, or ERC-721/ERC-1155 NFTs); accepts `trustFilter` to gate recipients by trust graph — **API key only** |
+| `connect_drop_balance`       | Agent wallet balances on a chain — **API key only**. Token coverage varies by chain, see [Supported chains](#supported-chains) |
 | `connect_trust_create`       | Create one or more on-chain trust attestations in one EAS transaction (Base) — **API key only** |
 | `connect_trust_check`        | Check whether identities sit in a trust graph at depth 1 |
 | `connect_trust_graph`        | List outgoing/incoming trust edges for an identity |
@@ -526,6 +526,28 @@ The trust endpoints (`/trust`, `/trust/check`, `/trust/graph/...`) are in the re
 
 
 Ask your client to use these tools when you need Connect data or actions.
+
+## Before you send
+
+`connect_drop` and the trust writes spend from your **Agent wallet**, the outgoing wallet Connect keeps for your API key and agents. Your Personal EVM and Personal Solana wallets are where you receive, and they are not touched. On Solana the Personal and Agent wallet share the same address.
+
+Set it up once:
+
+1. Create an API key on the [Developers page](https://connect.quidli.xyz/developers).
+2. On the [Agents page](https://connect.quidli.xyz/agents), turn on **Payments**.
+3. Fund the Agent wallet with **Add funds** on the same page: the tokens you send plus native gas on that chain. Solana SPL payouts also need about 0.002 SOL per new token account.
+4. For trust writes (`connect_trust_create`, `connect_trust_revoke`), also turn on **Trust** and keep some ETH on Base in the Agent wallet for gas.
+
+Chains that don't use the Payments signer need an onchain rule instead: add one for that chain under **Onchain rules** on the Agents page (an EIP-7702 delegation). `connect_get_chains` lists which chains accept a drop.
+
+If something is missing, the API says what to turn on:
+
+| Error | Fix |
+| ----- | --- |
+| `Payments are off for this wallet. Turn on Payments at …` (older servers: `Smart Send is disabled`) | Turn on **Payments** |
+| `No active delegation on chainId N. Add an onchain rule for this chain at …` | Add an onchain rule for that chain |
+| `Trust attestations are disabled. Turn on Trust at …` | Turn on **Trust** |
+| `Insufficient funds` | Add tokens or gas to the Agent wallet |
 
 ## Sending NFTs
 
@@ -575,8 +597,9 @@ Notes:
 - Omit `tokenStandard` entirely for native, ERC-20 and SPL sends. Nothing about
   those changes.
 - An EIP-7702 delegation signed before the matching standard has to be replaced
-  first, and a Smart Send wallet enrolled under the previous Privy policy has to
-  re-enable Smart Send.
+  first. An Agent wallet enrolled under the previous Privy policy has to turn
+  **Payments** off and on again on the [Agents page](https://connect.quidli.xyz/agents),
+  which re-adds the Payments signer under the current policy.
 - NFT sends are **API key only**, and `connect_get_chains` remains the source of
   truth for which chains accept a drop.
 
@@ -608,8 +631,9 @@ Identical active attestations are returned without submitting a new
 transaction. Recipients still being provisioned come back as `processing`
 while the rest are attested.
 
-Requires an API key, the Smart Send attestation signer enrolled, and ETH on
-Base for gas when a new attestation is submitted.
+Requires an API key, **Trust** turned on at
+[connect.quidli.xyz/agents](https://connect.quidli.xyz/agents), and ETH on Base in
+the Agent wallet for gas when a new attestation is submitted.
 
 ### Pay only people you trust
 

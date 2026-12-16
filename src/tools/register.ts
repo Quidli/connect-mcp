@@ -102,7 +102,7 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
     'connect_get_chains',
     {
       title: 'List Supported Chains',
-      description: 'List product chains with per-feature compatibility. lookup is true for EVM catalog chains and Solana; drop is true for Smart Send chains, enabled delegation chains, and Solana (chainId 1399811149 for connect_drop / connect_drop_balance).',
+      description: 'List product chains with per-feature compatibility. lookup is true for EVM catalog chains and Solana; drop is true for Payments chains (Agent wallet signer), enabled delegation chains, and Solana (chainId 1399811149 for connect_drop / connect_drop_balance).',
       inputSchema: {},
       annotations: { title: 'List Supported Chains', ...READ_ONLY },
     },
@@ -211,16 +211,16 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
   register(
     'connect_drop',
     {
-      title: 'Send Tokens (Smart Send)',
-      description: 'Execute a Smart Send from the API key owner Connect embedded wallet. EVM: batch native or ERC-20 (need native gas plus the token). Solana (chainId 1399811149): SOL or SPL from the Solana embedded wallet; packs up to 20 native or 10 SPL recipients per transaction. Social recipient types: email, phone, telegram, discord, farcaster, twitter, github (id or username), bluesky (DID as id, or handle as username). linkedin and slack are not on /drop — use connect_lookup first, then type wallet. After connect_lookup, EVM payouts use ethWalletAddress (never solWalletAddress); Solana payouts use solWalletAddress (never ethWalletAddress). Social types on /drop resolve server-side; for type wallet, pass the resolved payout address for the target chain. Omit tokenContract or set it to null for the native token; pass an ERC-20 contract or SPL mint otherwise — do not use the zero address. Amounts are smallest-unit integer strings (ETH 18 decimals, SOL 9, USDC usually 6). ' +
+      title: 'Send Tokens',
+      description: 'Send tokens or NFTs from the API key owner\'s Agent wallet (their Connect embedded wallet). Needs an API key and Payments turned on at https://connect.quidli.xyz/agents, and a funded Agent wallet; chains without the Payments signer need an onchain rule (EIP-7702 delegation) added under Onchain rules on that page. EVM: batch native or ERC-20 (need native gas plus the token). Solana (chainId 1399811149): SOL or SPL from the Solana embedded wallet; packs up to 20 native or 10 SPL recipients per transaction. Social recipient types: email, phone, telegram, discord, farcaster, twitter, github (id or username), bluesky (DID as id, or handle as username). linkedin and slack are not on /drop — use connect_lookup first, then type wallet. After connect_lookup, EVM payouts use ethWalletAddress (never solWalletAddress); Solana payouts use solWalletAddress (never ethWalletAddress). Social types on /drop resolve server-side; for type wallet, pass the resolved payout address for the target chain. Omit tokenContract or set it to null for the native token; pass an ERC-20 contract or SPL mint otherwise — do not use the zero address. Amounts are smallest-unit integer strings (ETH 18 decimals, SOL 9, USDC usually 6). ' +
       'Solana native (tokenContract null): no ATA. Sending to a recipient without an existing funded account requires amount ≥ 890880 lamports (rent-exempt minimum for a system account); that SOL stays with the recipient. Below that the tx fails. Sender also pays a ~5000-lamport fee. ' +
       'Solana SPL: tokens sit in Associated Token Accounts (ATA), not on the wallet pubkey. Recipients need not already hold the token — the API prepends CreateIdempotent. The sender (not the recipient) pays ~2039280 lamports (~0.002039 SOL) rent per newly created dest ATA, plus tx fees, on top of the token amount (which can be as small as 1 unit). A 400 "Insufficient funds" on SPL is often missing SOL for ATA rent, not missing USDC. Token-2022 is not supported; USDC mint is EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v. ' +
       'ERC-721: set tokenStandard to erc721, tokenContract to the collection, and tokenId on each recipient. Do not send an amount. One safeTransferFrom per NFT. ' +
       'ERC-1155: set tokenStandard to erc1155, tokenContract to the contract, and tokenId plus tokenAmount (quantity, at least 1) on each recipient. The same id can go to several recipients. One safeTransferFrom per recipient. ' +
-      'An EIP-7702 delegation signed before the matching standard must be replaced. Smart Send wallets enrolled on the previous Privy policy must re-enable Smart Send. ' +
+      'An EIP-7702 delegation signed before the matching standard must be replaced. An Agent wallet enrolled under the previous Privy policy must turn Payments off and on again before sending NFTs. ' +
       'Always call connect_drop_balance first. Returns 201 when submitted or 202 when recipients still processing — retry with the same idempotencyKey.',
       inputSchema: dropInputSchema,
-      annotations: { title: 'Send Tokens (Smart Send)', ...SPENDS_FUNDS },
+      annotations: { title: 'Send Tokens', ...SPENDS_FUNDS },
     },
     async ({ ignoreFailedRecipients, ...body }) =>
       client.request({
@@ -238,12 +238,12 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
   register(
     'connect_drop_balance',
     {
-      title: 'Check Smart Send Balance',
-      description: 'Get native and token balances for the API key owner embedded wallet. Accepts Smart Send chains and enabled delegation chains. Robinhood Chain (4663) returns ERC-20 balances from Blockscout. Monad (143) returns ERC-20 balances from Moralis; other delegation chains return native plus featured tokens. Always call before connect_drop. Zero balances are omitted, so a missing token means balance 0. ' +
+      title: 'Check Agent Wallet Balance',
+      description: 'Get native and token balances for the API key owner\'s Agent wallet. Accepts Payments chains and enabled delegation chains. Robinhood Chain (4663) returns ERC-20 balances from Blockscout. Monad (143) returns ERC-20 balances from Moralis; other delegation chains return native plus featured tokens. Always call before connect_drop. Zero balances are omitted, so a missing token means balance 0. ' +
       'EVM: confirm native gas plus the ERC-20 being sent. ' +
       'Solana (chainId 1399811149): SOL in this response is spendable lamports on the wallet pubkey (rent locked in existing token accounts is not included). Native SOL drop to a recipient without an existing funded account: amount itself must be ≥ 890880 lamports and sender SOL must cover amount + ~5000 lamports fee. SPL drop: token balance ≥ total amount, and SOL ≥ tx fee + ~2039280 lamports (~0.002039 SOL) per recipient that may need a new Associated Token Account — even when sending USDC. Insufficient SOL for ATA rent fails before the token transfer.',
       inputSchema: dropBalanceInputSchema,
-      annotations: { title: 'Check Smart Send Balance', ...READ_ONLY },
+      annotations: { title: 'Check Agent Wallet Balance', ...READ_ONLY },
     },
     async ({ chainId }) =>
       client.request({
@@ -258,7 +258,7 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
     'connect_trust_create',
     {
       title: 'Create Trust Attestation',
-      description: 'Create unidirectional trust attestations on Base (EAS) from the API key owner embedded wallet to one or more wallets or social identities, in a single transaction. Identical active attestations are returned without a new transaction. Recipients still provisioning are reported as processing while the others are attested. Requires CONNECT_API_KEY, Smart Send attestation signer enrolled, and ETH on Base for gas when a new attestation is submitted.',
+      description: 'Create unidirectional trust attestations on Base (EAS) from the API key owner\'s Agent wallet to one or more wallets or social identities, in a single transaction. Identical active attestations are returned without a new transaction. Recipients still provisioning are reported as processing while the others are attested. Requires CONNECT_API_KEY, Trust turned on at https://connect.quidli.xyz/agents, and ETH on Base in the Agent wallet for gas when a new attestation is submitted.',
       inputSchema: trustCreateInputSchema,
       annotations: { title: 'Create Trust Attestation', ...SPENDS_FUNDS },
     },
@@ -275,7 +275,7 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
     'connect_trust_revoke',
     {
       title: 'Revoke Trust Attestation',
-      description: 'Revoke active trust attestations from the API key owner to a target. Optional context limits which attestations are revoked. Requires CONNECT_API_KEY and ETH on Base.',
+      description: 'Revoke active trust attestations from the API key owner to a target. Optional context limits which attestations are revoked. Requires CONNECT_API_KEY, Trust turned on at https://connect.quidli.xyz/agents, and ETH on Base in the Agent wallet.',
       inputSchema: trustRevokeInputSchema,
       annotations: { title: 'Revoke Trust Attestation', ...SPENDS_FUNDS },
     },

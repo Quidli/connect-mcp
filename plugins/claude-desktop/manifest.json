@@ -13,7 +13,7 @@
     "type": "git",
     "url": "https://github.com/Quidli/connect-mcp"
   },
-  "homepage": "https://connect.quid.li",
+  "homepage": "https://connect.quidli.xyz",
   "documentation": "https://github.com/Quidli/connect-mcp#readme",
   "support": "https://github.com/Quidli/connect-mcp/issues",
   "icon": "icon.png",
@@ -32,7 +32,7 @@
     "connect_api_key": {
       "type": "string",
       "title": "Connect API Key",
-      "description": "Optional for lookups, reputation checks, and trust reads. Required for connect_me, Smart Send (connect_drop), and trust writes. Get a key at https://connect.quid.li",
+      "description": "Optional for lookups, reputation checks, and trust reads. Required for connect_me, payouts (connect_drop), and trust writes. Get a key at https://connect.quidli.xyz/developers, then turn on Payments at https://connect.quidli.xyz/agents.",
       "sensitive": true,
       "required": false
     }

@@ -5,9 +5,9 @@ export const ANON_QUOTA_EXEMPT_TOOLS = new Set(['connect_get_price', 'connect_ge
 export const ANON_AGENT_TOOL = 'connect_agent_prompt';
 
 const GLOBAL_QUOTA_MESSAGE =
-  'Anonymous MCP quota exceeded. Get a Connect API key at https://connect.quid.li (Enable API access) for higher limits.';
+  'Anonymous MCP quota exceeded. Get a Connect API key at https://connect.quidli.xyz/developers for higher limits.';
 const AGENT_QUOTA_MESSAGE =
-  'Anonymous MCP agent quota exceeded. Get a Connect API key at https://connect.quid.li (Enable API access) for higher limits.';
+  'Anonymous MCP agent quota exceeded. Get a Connect API key at https://connect.quidli.xyz/developers for higher limits.';
 
 export interface QuotaDecision {
   allowed: boolean;

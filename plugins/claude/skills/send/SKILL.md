@@ -1,17 +1,17 @@
 ---
 name: send
 description: >
-  Send tokens or NFTs by social handle with Quidli Connect Smart Send. Use when the user
+  Send tokens or NFTs by social handle from a Quidli Connect Agent wallet. Use when the user
   asks to "send 5 USDC to @handle", "pay", "tip", "drop", "airdrop to this list", "pay out
   contributors", "check my Connect balance", or wants to move tokens to people identified
   by X, Farcaster, Telegram, Discord, GitHub, email or phone.
 metadata:
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
-# Smart Send
+# Send tokens
 
-Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Connect wallet to handles or wallet addresses. Sending needs a Connect API key. If `connect_me` or `connect_drop_balance` answers that the API key is missing or required, the connector is running keyless: stop, say so, and point to the setup skill. Everything up to the send can still be prepared. Sends are onchain and cannot be reversed. Treat every send as a two-step action: prepare, then execute only after the user confirms.
+Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Agent wallet to handles or wallet addresses. Sending needs a Connect API key, with **Payments** turned on and the Agent wallet funded (see the setup skill). If `connect_me` or `connect_drop_balance` answers that the API key is missing or required, the connector is running keyless: stop, say so, and point to the setup skill. Everything up to the send can still be prepared. Sends are onchain and cannot be reversed. Treat every send as a two-step action: prepare, then execute only after the user confirms.
 
 ## Hard rules
 
@@ -46,7 +46,7 @@ Show one block, then stop and wait:
 > | carol@example.com | 5 USDC |
 >
 > Total **15 USDC** (`15000000` units) · Balance 42.10 USDC · Gas: 0.004 ETH available
-> From **@you**'s Connect wallet. This cannot be undone. Send it?
+> From **@you**'s Agent wallet. This cannot be undone. Send it?
 
 If the balance does not cover the total or gas is missing, say so here and do not offer to send.
 
@@ -60,13 +60,14 @@ If the balance does not cover the total or gas is missing, say so here and do no
   - `API_KEY_READ_ONLY`: this key cannot send.
   - `API_KEY_TOKEN_NOT_ALLOWED`: this token on this chain is not allowed for the key.
   - `API_KEY_RECIPIENT_NOT_ALLOWED`: `details.recipients` are outside the key's recipient list.
-  - `API_KEY_SPEND_LIMIT_EXCEEDED`: the send would go over a spending cap. `details` gives `windowSeconds`, `maxAmount`, `usedAmount`, `requestedAmount` (smallest units) and `retryAfterSeconds` (`null` = it can never fit). Report it. Do not retry before that delay, and do not split or change the send without asking.
-  Never change token, chain or recipients to get around a restriction. The user manages their keys at connect.quid.li.
+  - `API_KEY_SPEND_LIMIT_EXCEEDED`: the send would go over one of the API key's Limits. `details` gives `windowSeconds`, `maxAmount`, `usedAmount`, `requestedAmount` (smallest units) and `retryAfterSeconds` (`null` = it can never fit). Report it. Do not retry before that delay, and do not split or change the send without asking.
+  Never change token, chain or recipients to get around a restriction. The user manages their keys on the API page, https://connect.quidli.xyz/developers.
 - `400` errors to recognise:
   - "Some recipients could not be resolved", with a `failed` list: nothing was sent. Offer `ignoreFailedRecipients`.
   - "Some recipients are outside the trust graph": the `require` trust filter stopped the send.
   - "Insufficient funds": on a Solana SPL send this usually means missing SOL for account rent, not missing tokens. Say which.
-  - "Smart Send is disabled" or "No active delegation on chainId N": the wallet is not set up to send on that chain. See the setup skill.
+  - "Payments are off for this wallet" (older servers: "Smart Send is disabled"): the owner has to turn on **Payments**. See the setup skill.
+  - "No active delegation on chainId N": this chain needs an onchain rule, added under **Onchain rules** on the Agents page. See the setup skill.
 - Any other error: report it verbatim. Do not retry with changed amounts or recipients.
 
 ## Options worth offering

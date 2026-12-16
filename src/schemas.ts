@@ -149,7 +149,7 @@ export const scoresByUsernameInputSchema = {
 };
 
 export const dropBalanceInputSchema = {
-  chainId: z.number().int().describe('EVM chain ID or 1399811149 for Solana mainnet (Smart Send)'),
+  chainId: z.number().int().describe('EVM chain ID or 1399811149 for Solana mainnet'),
 };
 
 export const dropInputSchema = {
@@ -166,7 +166,7 @@ export const dropInputSchema = {
     .enum(['erc721', 'erc1155'])
     .optional()
     .describe(
-      'Set to erc721 to send one NFT per recipient (tokenId, no amount). Set to erc1155 to send a quantity of one id per recipient (tokenId and tokenAmount). Omit for native, ERC-20, or SPL. An existing EIP-7702 delegation must be replaced first. A Smart Send wallet on the previous Privy policy must re-enable Smart Send.',
+      'Set to erc721 to send one NFT per recipient (tokenId, no amount). Set to erc1155 to send a quantity of one id per recipient (tokenId and tokenAmount). Omit for native, ERC-20, or SPL. An existing EIP-7702 delegation must be replaced first. An Agent wallet enrolled under the previous Privy policy must turn Payments off and on again at https://connect.quidli.xyz/agents.',
     ),
   recipients: z
     .array(dropRecipientSchema)

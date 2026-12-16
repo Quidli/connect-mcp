@@ -28,7 +28,7 @@ Never expose raw API keys in chat. If an authenticated tool returns `401` / miss
    - Use the unified recipient schema: `type` plus exactly one of `id` or `username` (`slack` accepts `id` only).
 3. **Check reputation or trust before paying unknown recipients** with `connect_scores_batch` (`quidli_score` 0–100, `neynar_score` / `lens_score` 0–1, `ethos_*` 0–2800), `connect_trust_check`, or `connect_trust_graph`.
 
-## Smart Send (`connect_drop`) Workflow
+## Sending (`connect_drop`) Workflow
 
 Follow this sequence before calling `connect_drop`:
 
@@ -48,10 +48,11 @@ Follow this sequence before calling `connect_drop`:
    - **NFTs (`erc721` / `erc1155`):** Set `tokenStandard`, `tokenContract`, and `tokenId` on each recipient (plus `tokenAmount` for `erc1155`). Do not pass `amountInWeiPerRecipient`.
 5. **Idempotency:** Generate a fresh UUID for `idempotencyKey`. If `connect_drop` returns HTTP `202` (recipients still processing), retry with the **same** `idempotencyKey`.
 6. **Verify:** Report `status`, `transferHash` (when present), chain, token, and optionally re-check `connect_drop_balance`.
+7. **Setup errors:** `connect_drop` spends from the API key owner's **Agent wallet**. If it fails with `"Payments are off for this wallet"` (older servers: `"Smart Send is disabled"`), direct the user to turn on **Payments** at `connect.quidli.xyz/agents`. If it fails with `"No active delegation on chainId N"`, that chain needs an onchain rule, added under **Onchain rules** on the same page. If an NFT send fails with `"Transfer failed"` while token sends work, the Agent wallet may be on the previous Privy policy: the user turns **Payments** off and on again.
 
 ## EAS Trust Graph (`connect_trust_*` & `trustFilter`)
 
 - **On-chain writes cost Base ETH gas:** Confirm with the user before calling `connect_trust_create` or `connect_trust_revoke`. Creating an identical active attestation `(attester, to, context, level)` is idempotent (`200`, no new tx), whereas changing `level` for the same `to` + `context` creates a second on-chain attestation (new UID).
-- **Separate attestation signer:** If `connect_trust_create` fails with `"Trust attestations are disabled"`, direct the user to re-enable Smart Send at `connect.quid.li/smart-send` to register the attestation signer.
+- **Separate attestation signer:** If `connect_trust_create` fails with `"Trust attestations are disabled"`, direct the user to turn on **Trust** at `connect.quidli.xyz/agents` to register the attestation signer. Writes also need ETH on Base in the Agent wallet for gas.
 - **`level` is not graded by the API:** `connect_trust_check` and `trustFilter` on `connect_drop` only check whether an active depth-1 attestation exists (and matches `context` if given); neither enforces a minimum `level`. If the user wants level-weighted gating, inspect `level` from `connect_trust_check` / `connect_trust_graph` yourself and tell the user clearly.
 - **`trustFilter` modes:** Use `mode: "skip"` to pay only the trusted subset; use `mode: "require"` to fail the whole drop if any recipient is outside the graph.
