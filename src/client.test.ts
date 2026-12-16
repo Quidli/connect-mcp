@@ -12,7 +12,7 @@ vi.mock('../src/x402-fetch.js', () => ({
 
 describe('mapHttpError', () => {
   it('maps 401 with dashboard hint', () => {
-    expect(mapHttpError(401, { message: 'Invalid API key' })).toContain('connect.quid.li');
+    expect(mapHttpError(401, { message: 'Invalid API key' })).toContain('connect.quidli.xyz/developers');
   });
 
   it('maps 402 to api-key guidance', () => {
@@ -77,7 +77,7 @@ describe('ConnectClient', () => {
     const first = result.content[0];
     expect(first?.type).toBe('text');
     if (first?.type === 'text') {
-      expect(first.text).toContain('connect.quid.li');
+      expect(first.text).toContain('connect.quidli.xyz/developers');
       expect(first.text).not.toContain('secret-key');
     }
   });

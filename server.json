@@ -4,7 +4,7 @@
   "title": "Quidli Connect",
   "description": "Open payments for multiplayer agents. Pay any person or agent by social handle, on 12 chains.",
   "version": "0.6.12",
-  "websiteUrl": "https://connect.quid.li",
+  "websiteUrl": "https://connect.quidli.xyz",
   "repository": {
     "url": "https://github.com/Quidli/connect-mcp",
     "source": "github"

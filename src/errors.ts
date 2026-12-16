@@ -25,7 +25,7 @@ export function mapHttpError(
       return detail;
     case 401:
       return authMode === 'api-key'
-        ? `Unauthorized: ${detail}. Verify CONNECT_API_KEY at https://connect.quid.li`
+        ? `Unauthorized: ${detail}. Verify CONNECT_API_KEY at https://connect.quidli.xyz/developers`
         : `Unauthorized: ${detail}. Verify EVM_PRIVATE_KEY and wallet USDC balance for x402.`;
     case 402:
       return authMode === 'api-key'
@@ -36,7 +36,7 @@ export function mapHttpError(
       const code = body && typeof body === 'object' && 'code' in body ? String((body as { code: unknown }).code) : null;
       const details = body && typeof body === 'object' && 'details' in body ? (body as { details: unknown }).details : undefined;
       if (!code) return `Forbidden: ${detail}`;
-      return `${code}: ${detail}${details === undefined ? '' : ` ${JSON.stringify(details)}`}. Manage API keys at https://connect.quid.li`;
+      return `${code}: ${detail}${details === undefined ? '' : ` ${JSON.stringify(details)}`}. Manage API keys at https://connect.quidli.xyz/developers`;
     }
     case 404:
       return detail;

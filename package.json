@@ -29,7 +29,7 @@
     "cursor",
     "claude-desktop"
   ],
-  "homepage": "https://connect.quid.li",
+  "homepage": "https://connect.quidli.xyz",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Quidli/connect-mcp.git"

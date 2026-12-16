@@ -14,10 +14,10 @@ export const CONNECT_MCP_SERVER_INFO = {
   name: 'quidli-connect',
   title: 'Quidli Connect',
   version,
-  websiteUrl: 'https://connect.quid.li',
+  websiteUrl: 'https://connect.quidli.xyz',
   icons: [
     {
-      src: 'https://connect.quid.li/theme/dark/squid.png',
+      src: 'https://connect.quidli.xyz/theme/dark/squid.png',
       mimeType: 'image/png',
       sizes: ['48x48'],
     },

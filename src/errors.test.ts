@@ -23,7 +23,7 @@ describe('mapHttpError', () => {
 
   it('maps 401 with dashboard hint', () => {
     const msg = mapHttpError(401, { message: 'Invalid API key' });
-    expect(msg).toContain('connect.quid.li');
+    expect(msg).toContain('connect.quidli.xyz/developers');
     expect(msg).not.toContain('secret-key');
   });
 
