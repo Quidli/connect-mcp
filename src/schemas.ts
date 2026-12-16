@@ -11,6 +11,7 @@ const lookupSocialTypeSchema = z.enum([
   'linkedin',
   'slack',
   'bluesky',
+  'lens',
 ]);
 
 const recipientTypeSchema = z.enum([
@@ -140,6 +141,7 @@ export const scoresByAccountInputSchema = {
     'linkedin',
     'slack',
     'bluesky',
+    'lens',
   ]),
   identifier: z.string().min(1),
 };
