@@ -544,7 +544,7 @@ If something is missing, the API says what to turn on:
 
 | Error | Fix |
 | ----- | --- |
-| `Payments are off for this wallet. Turn on Payments at …` (older servers: `Smart Send is disabled`) | Turn on **Payments** |
+| `Payments are off for this wallet. Turn on Payments at …` | Turn on **Payments** |
 | `No active delegation on chainId N. Add an onchain rule for this chain at …` | Add an onchain rule for that chain |
 | `Trust attestations are disabled. Turn on Trust at …` | Turn on **Trust** |
 | `Insufficient funds` | Add tokens or gas to the Agent wallet |

@@ -66,7 +66,7 @@ If the balance does not cover the total or gas is missing, say so here and do no
   - "Some recipients could not be resolved", with a `failed` list: nothing was sent. Offer `ignoreFailedRecipients`.
   - "Some recipients are outside the trust graph": the `require` trust filter stopped the send.
   - "Insufficient funds": on a Solana SPL send this usually means missing SOL for account rent, not missing tokens. Say which.
-  - "Payments are off for this wallet" (older servers: "Smart Send is disabled"): the owner has to turn on **Payments**. See the setup skill.
+  - "Payments are off for this wallet": the owner has to turn on **Payments**. See the setup skill.
   - "No active delegation on chainId N": this chain needs an onchain rule, added under **Onchain rules** on the Agents page. See the setup skill.
 - Any other error: report it verbatim. Do not retry with changed amounts or recipients.
 

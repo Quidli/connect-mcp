@@ -41,7 +41,7 @@ Amounts are integer strings in the token's smallest unit.
 
 NFT sends are EVM only; they are not supported on Solana. The wallet must own each token it sends. In the confirmation, list each token id next to its recipient.
 
-If a send fails with "Payments are off for this wallet" (older servers: "Smart Send is disabled") or "No active delegation on chainId N", the Agent wallet is not set up to send on that chain. On the Agents page, https://connect.quidli.xyz/agents, the owner turns on **Payments**, or, for a chain that needs one, adds an onchain rule for it under **Onchain rules**. That is not done through a tool.
+If a send fails with "Payments are off for this wallet" or "No active delegation on chainId N", the Agent wallet is not set up to send on that chain. On the Agents page, https://connect.quidli.xyz/agents, the owner turns on **Payments**, or, for a chain that needs one, adds an onchain rule for it under **Onchain rules**. That is not done through a tool.
 
 ## Balances
 

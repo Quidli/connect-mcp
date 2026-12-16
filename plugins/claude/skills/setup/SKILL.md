@@ -55,7 +55,7 @@ The key is a credential. Never ask the user to paste it into the chat, never wri
 | No Connect tools | The connector is not connected yet. It is listed on the plugin's Connectors tab. |
 | "API key missing" or "requires CONNECT_API_KEY" on a send, balance or `connect_me` | Expected in keyless mode. See the section above. |
 | Two sets of Connect tools | Another server named `quidli-connect` is also configured. Keep one. |
-| A send answers "Payments are off for this wallet" (older servers: "Smart Send is disabled") | The owner turns on **Payments** at https://connect.quidli.xyz/agents. |
+| A send answers "Payments are off for this wallet" | The owner turns on **Payments** at https://connect.quidli.xyz/agents. |
 | A send answers "No active delegation on chainId N" | This chain needs an onchain rule. The owner adds one for it under **Onchain rules** at https://connect.quidli.xyz/agents#onchain-rules. |
 | An NFT send answers "Transfer failed" while token sends from the same wallet work | The Agent wallet may still be enrolled under the previous Privy policy, which did not allow NFT transfers. The owner turns **Payments** off and on again at https://connect.quidli.xyz/agents. |
 | A trust write answers "Trust attestations are disabled" | The attestation signer is not registered. The owner turns on **Trust** at https://connect.quidli.xyz/agents. Writes also need ETH on Base for gas. |
