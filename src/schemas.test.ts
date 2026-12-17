@@ -9,9 +9,10 @@ describe('Lens recipients', () => {
     expect(z.object(scoresByAccountInputSchema).safeParse({ platform: 'lens', identifier: 'stani' }).success).toBe(true);
   });
 
-  it('drop does not take lens: the API does not pay Lens recipients', () => {
-    const r = z.object(dropInputSchema).safeParse({ recipients: [{ type: 'lens', username: 'stani' }] });
-    const typeIssue = r.success ? undefined : r.error.issues.find((i) => i.path.join('.') === 'recipients.0.type');
-    expect(typeIssue).toBeDefined();
+  it('drop accepts lens by handle or account address', () => {
+    const byHandle = z.object(dropInputSchema).safeParse({ recipients: [{ type: 'lens', username: 'stani' }] });
+    expect(byHandle.success ? undefined : byHandle.error.issues.find((i) => i.path.join('.') === 'recipients.0.type')).toBeUndefined();
+    const byId = z.object(dropInputSchema).safeParse({ recipients: [{ type: 'lens', id: '0xad2c0beade60fb9f7ec5c87bde8e4c126145f6e7' }] });
+    expect(byId.success ? undefined : byId.error.issues.find((i) => i.path.join('.') === 'recipients.0.type')).toBeUndefined();
   });
 });
