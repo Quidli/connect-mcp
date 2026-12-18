@@ -2,9 +2,9 @@
 name: quidli-connect
 description: >-
   Use when working with Quidli Connect MCP tools (`connect_*`): resolving social
-  handles to EVM/Solana wallets, checking onchain reputation scores, managing
-  EAS trust graphs on Base, inspecting balances, or sending multi-chain Smart
-  Send token and NFT drops.
+  handles to EVM/Solana wallets, checking social reputation, managing
+  EAS trust graphs on Base, inspecting balances, or sending multi-chain
+  token and NFT payouts.
 ---
 
 # Quidli Connect

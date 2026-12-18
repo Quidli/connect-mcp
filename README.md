@@ -479,8 +479,9 @@ World Chain Sepolia (`4801`) is also listed, as a testnet.
 
 Every MCP tool is a thin wrapper over the Connect API, so you can call it directly from a bot, a backend or a script — no MCP client needed.
 
+- Docs: [docs.quidli.xyz](https://docs.quidli.xyz)
 - Base URL: `https://api.connect.quid.li`
-- Interactive reference: [connect.quidli.xyz/docs](https://connect.quidli.xyz/docs)
+- Interactive reference: [docs.quidli.xyz/api/](https://docs.quidli.xyz/api/)
 - OpenAPI spec: [api.connect.quid.li/openapi.json](https://api.connect.quid.li/openapi.json)
 
 Resolve a handle to a wallet:

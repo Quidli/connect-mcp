@@ -35,7 +35,7 @@ Each signal has its own scale. Never compare raw numbers across signals and neve
 | `ethos_twitter_reputation` | 0–2800 | Ethos score for the X account |
 | `ethos_wallet_reputation` | 0–2800 | Wallet reputation, the best Ethos score across linked wallets |
 
-A missing signal means "no data", not zero. Say so plainly.
+A missing signal means "no data", not zero. Say so plainly. Responses may also include `confidence` (`high`, `medium`, `low`), positive identity `facets`, and caution `flags`; cite them when they clarify how much data backs the result.
 
 ## Apply a threshold
 

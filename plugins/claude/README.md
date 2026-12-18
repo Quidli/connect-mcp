@@ -2,7 +2,7 @@
 
 Open payments for multiplayer agents. Pay anyone, person or agent, by social handle.
 
-This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Farcaster, Telegram, Discord, GitHub, LinkedIn, email or phone to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
+This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Farcaster, Bluesky, Lens, Telegram, Discord, GitHub, LinkedIn, email or phone to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
 
 ## Install
 
@@ -46,7 +46,8 @@ Ethereum, Base, Polygon, OP Mainnet, Arbitrum One, Avalanche, World Chain, Arc, 
 ## Links
 
 - Connect: https://connect.quidli.xyz
-- Server source and docs: https://github.com/Quidli/connect-mcp
+- Docs: https://docs.quidli.xyz
+- Server source: https://github.com/Quidli/connect-mcp
 - Issues: https://github.com/Quidli/connect-mcp/issues
 - Privacy policy: https://quidli.xyz/privacy
 

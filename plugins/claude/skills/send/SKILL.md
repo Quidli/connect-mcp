@@ -4,7 +4,7 @@ description: >
   Send tokens or NFTs by social handle from a Quidli Connect Agent wallet. Use when the user
   asks to "send 5 USDC to @handle", "pay", "tip", "drop", "airdrop to this list", "pay out
   contributors", "check my Connect balance", or wants to move tokens to people identified
-  by X, Farcaster, Telegram, Discord, GitHub, email or phone.
+  by X, Farcaster, Bluesky, Lens, Telegram, Discord, GitHub, email or phone.
 metadata:
   version: "1.0.5"
 ---
@@ -29,7 +29,7 @@ Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Agent w
 4. **Check funds.** From `connect_drop_balance`, confirm the token balance covers the total and that there is native gas. Zero balances are omitted, so a missing token means zero. For Solana, apply the rent rules in `references/chains-and-amounts.md`.
 5. **Convert amounts** to smallest-unit integer strings using the decimals from the balance response. Show both forms in the confirmation.
 6. **Build recipients.** All social or all wallet in one call, never mixed.
-   - Social types accepted directly: `twitter`, `farcaster`, `telegram`, `discord`, `github`, `email`, `phone`.
+   - Social types accepted directly: `twitter`, `farcaster`, `bluesky`, `lens`, `telegram`, `discord`, `github`, `email`, `phone`.
    - `linkedin` and `slack`: resolve with `connect_lookup` first, then send as `type: "wallet"`.
    - Wallet recipients: use `ethWalletAddress` on EVM chains and `solWalletAddress` on Solana. Never cross them.
 
@@ -61,7 +61,7 @@ If the balance does not cover the total or gas is missing, say so here and do no
   - `API_KEY_TOKEN_NOT_ALLOWED`: this token on this chain is not allowed for the key.
   - `API_KEY_RECIPIENT_NOT_ALLOWED`: `details.recipients` are outside the key's recipient list.
   - `API_KEY_SPEND_LIMIT_EXCEEDED`: the send would go over one of the API key's Limits. `details` gives `windowSeconds`, `maxAmount`, `usedAmount`, `requestedAmount` (smallest units) and `retryAfterSeconds` (`null` = it can never fit). Report it. Do not retry before that delay, and do not split or change the send without asking.
-  Never change token, chain or recipients to get around a restriction. The user manages their keys on the API page, https://connect.quidli.xyz/developers.
+  Never change token, chain or recipients to get around a restriction. The user manages their keys on the Developers page, https://connect.quidli.xyz/developers.
 - `400` errors to recognise:
   - "Some recipients could not be resolved", with a `failed` list: nothing was sent. Offer `ignoreFailedRecipients`.
   - "Some recipients are outside the trust graph": the `require` trust filter stopped the send.
