@@ -72,7 +72,7 @@ Then ask your agent:
 > Resolve the GitHub handle `justinquidli` to a wallet.
 
 <!-- connect-example:start
-{"tool": "connect_lookup", "arguments": {"recipients": [{"type": "github", "username": "justinquidli"}]}, "compare": ["results.0.ethWalletAddress", "results.0.solWalletAddress"]}
+{"tool": "connect_lookup", "arguments": {"recipients": [{"type": "github", "username": "justinquidli"}]}, "assert": {"status": "^completed$", "results.0.type": "^github$", "results.0.value": "^justinquidli$", "results.0.ethWalletAddress": "^0x[0-9a-fA-F]{40}$", "results.0.solWalletAddress": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"}}
 -->
 ```json
 {
@@ -81,7 +81,7 @@ Then ask your agent:
     {
       "type": "github",
       "value": "justinquidli",
-      "ethWalletAddress": "0x6a48ADE3bE3F9f0b8B4c9af61Bb654A219311699",
+      "ethWalletAddress": "0x07De92Ce6474D718c80e696516bf0bE53290fF5E",
       "solWalletAddress": "8vo1awED98mwqDa4qR9JyMsk7qJYiwnTSG4EnXGyWXRh"
     }
   ]

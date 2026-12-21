@@ -163,9 +163,6 @@ if (payload?.result?.isError) {
 
 // ---- compare -------------------------------------------------------------
 
-const picked = spec.compare ? pick(live, spec.compare) : live;
-const expectedPicked = spec.compare ? pick(spec.result, spec.compare) : spec.result;
-
 if (update) {
   // Rewrite the fence with the live response, leaving every other byte of the
   // README untouched.
@@ -177,6 +174,29 @@ if (update) {
   console.log(`✔ updated the example response in ${readmePath}`);
   process.exit(0);
 }
+
+if (spec.assert && typeof spec.assert === 'object') {
+  const failures = [];
+  for (const [path, pattern] of Object.entries(spec.assert)) {
+    const actual = getPath(live, path);
+    const re = new RegExp(pattern);
+    if (typeof actual !== 'string' || !re.test(actual)) {
+      failures.push(`  ${path}: expected /${pattern}/, got ${JSON.stringify(actual)}`);
+    }
+  }
+  if (failures.length > 0) {
+    console.error(`✖ ${readmePath}: the live server response no longer matches the documented shape.\n`);
+    console.error(`  tool:      ${spec.tool}`);
+    console.error(`  arguments: ${JSON.stringify(spec.arguments)}\n`);
+    console.error(failures.join('\n'));
+    process.exit(1);
+  }
+  console.log(`✔ ${readmePath}: live response matches the documented shape`);
+  process.exit(0);
+}
+
+const picked = spec.compare ? pick(live, spec.compare) : live;
+const expectedPicked = spec.compare ? pick(spec.result, spec.compare) : spec.result;
 
 if (JSON.stringify(picked) !== JSON.stringify(expectedPicked)) {
   console.error(`✖ ${readmePath}: the documented example no longer matches the live server.\n`);
@@ -192,6 +212,14 @@ if (JSON.stringify(picked) !== JSON.stringify(expectedPicked)) {
 console.log(`✔ ${readmePath}: example matches the live server`);
 
 // ---- helpers -------------------------------------------------------------
+
+function getPath(value, path) {
+  let cur = value;
+  for (const seg of path.split('.')) {
+    cur = cur == null ? undefined : cur[seg];
+  }
+  return cur;
+}
 
 function parseRpc(body) {
   const t = body.trim();
