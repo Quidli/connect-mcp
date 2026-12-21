@@ -1,6 +1,6 @@
 Open payments for multiplayer agents, powered by onchain reputation.
 
-Resolve any social handle (GitHub, X, Telegram, Discord, Farcaster, Bluesky, Lens, LinkedIn, email, or phone) to an EVM or Solana wallet, check social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send token or NFT drops across 12 mainnet chains.
+Resolve any social handle (GitHub, X, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, email, or phone) to an EVM or Solana wallet, check social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send token or NFT drops across 12 mainnet chains.
 
 ## Included
 

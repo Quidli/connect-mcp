@@ -25,7 +25,7 @@ Resolve people to wallets, or show what a person has made public on Connect.
 
 Each identity is an object with a `type` and exactly one of `username` or `id`. Sending both, or neither, is rejected.
 
-- `type`: `twitter` (X), `farcaster`, `telegram`, `discord`, `github`, `linkedin`, `slack`, `bluesky` (handle, or DID as `id`), `lens` (handle, or account address as `id`), `email`, `phone`. `connect_lookup_exposed` also takes `wallet` and `username` (a Connect username).
+- `type`: `twitter` (X), `farcaster`, `telegram`, `discord`, `github`, `linkedin`, `slack`, `bluesky` (any ATProto handle across Bluesky or a custom PDS, or `did:plc` as `id`), `lens` (handle, or account address as `id`), `email`, `phone`. `connect_lookup_exposed` also takes `wallet` and `username` (a Connect username).
 - Handles go in `username`, without the leading `@`.
 - `slack` accepts `id` only (the Slack user id).
 - `linkedin` has no handle form: `username` must be the email on the LinkedIn account, and `id` is the LinkedIn subject id.

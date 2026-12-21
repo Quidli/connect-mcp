@@ -2,7 +2,7 @@
 
 Open payments for multiplayer agents. Pay anyone, person or agent, by social handle.
 
-This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Farcaster, Bluesky, Lens, Telegram, Discord, GitHub, LinkedIn, email or phone to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
+This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Farcaster, ATProto (Bluesky or any PDS), Lens, Telegram, Discord, GitHub, LinkedIn, email or phone to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
 
 ## Install
 

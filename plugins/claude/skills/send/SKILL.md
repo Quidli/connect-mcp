@@ -4,7 +4,7 @@ description: >
   Send tokens or NFTs by social handle from a Quidli Connect Agent wallet. Use when the user
   asks to "send 5 USDC to @handle", "pay", "tip", "drop", "airdrop to this list", "pay out
   contributors", "check my Connect balance", or wants to move tokens to people identified
-  by X, Farcaster, Bluesky, Lens, Telegram, Discord, GitHub, email or phone.
+  by X, Farcaster, ATProto (Bluesky or any PDS), Lens, Telegram, Discord, GitHub, email or phone.
 metadata:
   version: "1.0.5"
 ---
@@ -29,7 +29,7 @@ Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Agent w
 4. **Check funds.** From `connect_drop_balance`, confirm the token balance covers the total and that there is native gas. Zero balances are omitted, so a missing token means zero. For Solana, apply the rent rules in `references/chains-and-amounts.md`.
 5. **Convert amounts** to smallest-unit integer strings using the decimals from the balance response. Show both forms in the confirmation.
 6. **Build recipients.** All social or all wallet in one call, never mixed.
-   - Social types accepted directly: `twitter`, `farcaster`, `bluesky`, `lens`, `telegram`, `discord`, `github`, `email`, `phone`.
+   - Social types accepted directly: `twitter`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `telegram`, `discord`, `github`, `email`, `phone`.
    - `linkedin` and `slack`: resolve with `connect_lookup` first, then send as `type: "wallet"`.
    - Wallet recipients: use `ethWalletAddress` on EVM chains and `solWalletAddress` on Solana. Never cross them.
 
