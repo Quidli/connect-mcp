@@ -1,5 +1,5 @@
 import type { AnonymousQuotaConfig } from './config.js';
-import { getJsonRpcMethod, getJsonRpcToolName } from './jsonrpc.js';
+import { getJsonRpcMessages } from './jsonrpc.js';
 
 export const ANON_QUOTA_EXEMPT_TOOLS = new Set(['connect_get_price', 'connect_get_chains']);
 export const ANON_AGENT_TOOL = 'connect_agent_prompt';
@@ -31,18 +31,29 @@ export class SlidingWindowLimiter {
     }
   }
 
-  wouldExceed(): { exceeded: boolean; retryAfterSec: number } {
+  wouldExceed(count = 1): { exceeded: boolean; retryAfterSec: number } {
+    if (count <= 0) {
+      return { exceeded: false, retryAfterSec: 0 };
+    }
     const now = this.now();
     this.prune(now);
-    if (this.hits.length >= this.limit) {
-      const retryAfterSec = Math.max(1, Math.ceil((this.hits[0]! + this.windowMs - now) / 1000));
+    if (this.hits.length + count > this.limit) {
+      const oldestNeededIndex = Math.max(0, this.hits.length + count - this.limit - 1);
+      const oldestTimestamp = this.hits[oldestNeededIndex];
+      const retryAfterSec =
+        oldestTimestamp !== undefined
+          ? Math.max(1, Math.ceil((oldestTimestamp + this.windowMs - now) / 1000))
+          : Math.max(1, Math.ceil(this.windowMs / 1000));
       return { exceeded: true, retryAfterSec };
     }
     return { exceeded: false, retryAfterSec: 0 };
   }
 
-  record(): void {
-    this.hits.push(this.now());
+  record(count = 1): void {
+    const now = this.now();
+    for (let i = 0; i < count; i += 1) {
+      this.hits.push(now);
+    }
   }
 }
 
@@ -60,18 +71,29 @@ export class AnonymousToolQuota {
   }
 
   consume(body: unknown): QuotaDecision {
-    const method = getJsonRpcMethod(body);
-    if (method !== 'tools/call') {
+    const messages = getJsonRpcMessages(body);
+    let globalCount = 0;
+    let agentCount = 0;
+
+    for (const msg of messages) {
+      if (msg.method !== 'tools/call') {
+        continue;
+      }
+      if (msg.toolName && ANON_QUOTA_EXEMPT_TOOLS.has(msg.toolName)) {
+        continue;
+      }
+      globalCount += 1;
+      if (msg.toolName === ANON_AGENT_TOOL) {
+        agentCount += 1;
+      }
+    }
+
+    if (globalCount === 0) {
       return { allowed: true };
     }
 
-    const toolName = getJsonRpcToolName(body);
-    if (toolName && ANON_QUOTA_EXEMPT_TOOLS.has(toolName)) {
-      return { allowed: true };
-    }
-
-    if (toolName === ANON_AGENT_TOOL) {
-      const agentLimit = this.agent.wouldExceed();
+    if (agentCount > 0) {
+      const agentLimit = this.agent.wouldExceed(agentCount);
       if (agentLimit.exceeded) {
         return {
           allowed: false,
@@ -81,7 +103,7 @@ export class AnonymousToolQuota {
       }
     }
 
-    const globalLimit = this.global.wouldExceed();
+    const globalLimit = this.global.wouldExceed(globalCount);
     if (globalLimit.exceeded) {
       return {
         allowed: false,
@@ -90,10 +112,10 @@ export class AnonymousToolQuota {
       };
     }
 
-    if (toolName === ANON_AGENT_TOOL) {
-      this.agent.record();
+    if (agentCount > 0) {
+      this.agent.record(agentCount);
     }
-    this.global.record();
+    this.global.record(globalCount);
     return { allowed: true };
   }
 }

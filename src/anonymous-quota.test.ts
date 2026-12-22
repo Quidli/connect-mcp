@@ -74,4 +74,58 @@ describe('AnonymousToolQuota', () => {
 
     expect(limiter.consume(lookup).allowed).toBe(true);
   });
+
+  it('counts every tools/call in a JSON-RPC batch array against the global cap', () => {
+    const limiter = quota();
+    const lookup = { method: 'tools/call', params: { name: 'connect_lookup' } };
+
+    // Batch of 2 fills the rpm=2 quota
+    expect(limiter.consume([lookup, lookup]).allowed).toBe(true);
+    const denied = limiter.consume([lookup]);
+    expect(denied.allowed).toBe(false);
+    expect(denied.message).toMatch(/Anonymous MCP quota exceeded/);
+  });
+
+  it('rejects an oversized JSON-RPC batch atomically without consuming quota', () => {
+    const limiter = quota();
+    const lookup = { method: 'tools/call', params: { name: 'connect_lookup' } };
+
+    // Batch of 3 exceeds rpm=2 and must not record partial hits
+    const denied = limiter.consume([lookup, lookup, lookup]);
+    expect(denied.allowed).toBe(false);
+    expect(denied.retryAfterSec).toBeGreaterThan(0);
+
+    // Quota should still have both slots available
+    expect(limiter.consume(lookup).allowed).toBe(true);
+    expect(limiter.consume(lookup).allowed).toBe(true);
+  });
+
+  it('enforces agent sub-limit across JSON-RPC batches without consuming global slots on deny', () => {
+    const limiter = quota();
+    const agent = { method: 'tools/call', params: { name: 'connect_agent_prompt' } };
+    const lookup = { method: 'tools/call', params: { name: 'connect_lookup' } };
+
+    // Batch with 2 agent calls exceeds agentRpm=1
+    const denied = limiter.consume([agent, agent]);
+    expect(denied.allowed).toBe(false);
+    expect(denied.message).toMatch(/agent quota exceeded/);
+
+    // Global slots were not consumed
+    expect(limiter.consume([lookup, lookup]).allowed).toBe(true);
+  });
+
+  it('ignores non-tools/call and exempt tools inside a JSON-RPC batch', () => {
+    const limiter = quota();
+    const batch = [
+      { method: 'initialize' },
+      { method: 'tools/list' },
+      { method: 'tools/call', params: { name: 'connect_get_price' } },
+      { method: 'tools/call', params: { name: 'connect_get_chains' } },
+      { method: 'tools/call', params: { name: 'connect_lookup' } },
+    ];
+
+    expect(limiter.consume(batch).allowed).toBe(true);
+    expect(limiter.consume(batch).allowed).toBe(true);
+    expect(limiter.consume(batch).allowed).toBe(false);
+  });
 });
