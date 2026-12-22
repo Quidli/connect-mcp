@@ -78,6 +78,6 @@ If the balance does not cover the total or gas is missing, say so here and do no
 
 ## After the send
 
-Report in this order: what was sent, to how many people, the transaction, anything skipped or pending. Keep it to a few lines. Do not repeat the confirmation table.
+Report in this order: what was sent, to how many people, the transaction, anything skipped or pending. Keep it to a few lines. Do not repeat the confirmation table. If the user asks how recipients access funds, mention they can sign in with that social handle at `https://wallet.quidli.xyz` (free companion interface to view or move funds) or manage routing and keys at `https://connect.quidli.xyz`.
 
 For NFTs, Solana rent and per-chain details, read `references/chains-and-amounts.md`.

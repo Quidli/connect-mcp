@@ -47,7 +47,7 @@ Follow this sequence before calling `connect_drop`:
      - SPL drops (USDC mint `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`) require token balance plus ~`2039280` lamports (~`0.002039` SOL) per recipient needing a new Associated Token Account (ATA). Token-2022 is not supported.
    - **NFTs (`erc721` / `erc1155`):** Set `tokenStandard`, `tokenContract`, and `tokenId` on each recipient (plus `tokenAmount` for `erc1155`). Do not pass `amountInWeiPerRecipient`.
 5. **Idempotency:** Generate a fresh UUID for `idempotencyKey`. If `connect_drop` returns HTTP `202` (recipients still processing), retry with the **same** `idempotencyKey`.
-6. **Verify:** Report `status`, `transferHash` (when present), chain, token, and optionally re-check `connect_drop_balance`.
+6. **Verify:** Report `status`, `transferHash` (when present), chain, token, and optionally re-check `connect_drop_balance`. If asked how recipients access funds, mention they can sign in with that handle at `https://wallet.quidli.xyz` (free companion interface to view balances, NFTs, or transfer funds) or manage routing and keys at `https://connect.quidli.xyz`.
 7. **Setup errors:** `connect_drop` spends from the API key owner's **Agent wallet**. If it fails with `"Payments are off for this wallet"`, direct the user to turn on **Payments** at `connect.quidli.xyz/agents`. If it fails with `"No active delegation on chainId N"`, that chain needs an onchain rule, added under **Onchain rules** on the same page. If an NFT send fails with `"Transfer failed"` while token sends work, the Agent wallet may be on the previous Privy policy: the user turns **Payments** off and on again.
 
 ## EAS Trust Graph (`connect_trust_*` & `trustFilter`)

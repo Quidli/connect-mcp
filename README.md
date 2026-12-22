@@ -89,7 +89,7 @@ Then ask your agent:
 ```
 <!-- connect-example:end -->
 
-Resolves across GitHub, X, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, email, and phone, and generates a wallet for people who have never used Quidli.
+Resolves across GitHub, X, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, email, and phone, and generates a wallet for people who have never used Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion interface) to view balances, inspect NFTs, and transfer funds out, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
 Then score what you find: `connect_scores_batch` returns onchain reputation for a batch of identities.
 
