@@ -1,6 +1,6 @@
-Open payments for multiplayer agents, powered by onchain reputation.
+Open agentic payments built on social identity.
 
-Resolve any social handle (GitHub, X, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, email, or phone) to an EVM or Solana wallet, check social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send token or NFT drops across 12 mainnet chains.
+Resolve any social handle (GitHub, X, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, or phone) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send any token or NFT across 12 mainnet chains under scoped **Limits** and **Onchain rules**.
 
 ## Included
 

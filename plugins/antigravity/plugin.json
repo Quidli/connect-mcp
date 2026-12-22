@@ -2,7 +2,7 @@
   "name": "quidli-connect",
   "displayName": "Quidli Connect",
   "version": "0.6.12",
-  "description": "Open payments for multiplayer agents. Pay any person or agent by social handle, check onchain reputation and EAS trust graphs, and send tokens or NFTs on 12 chains.",
+  "description": "Open agentic payments built on social identity. Resolve any social handle to an EVM or Solana wallet (no recipient signup), check social reputation and EAS trust graphs, and send any token or NFT across 12 chains under scoped Limits and Onchain rules.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Show my Quidli Connect profile, social reputation, and linked accounts",
