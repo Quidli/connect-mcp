@@ -62,7 +62,7 @@ export function validateRequestApiKey(
     return {
       ok: false,
       message:
-        'Invalid API key. Set your Connect API key in Cursor MCP settings (headers.x-api-key). Get one at https://connect.quidli.xyz/developers',
+        'Invalid API key. Set your Connect API key in your MCP client settings (headers.x-api-key). Get one at https://connect.quidli.xyz/developers',
     };
   }
 

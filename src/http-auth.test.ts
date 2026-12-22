@@ -66,6 +66,8 @@ describe('http-auth', () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.message).toMatch(/Invalid API key/);
+      expect(result.message).toContain('your MCP client settings');
+      expect(result.message).not.toContain('Cursor');
     }
   });
 
