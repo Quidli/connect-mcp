@@ -76,6 +76,8 @@ Merge `"quidli-connect"` (same JSON block as Cursor) into `~/.gemini/config/mcp_
 - **Smithery:** `npx smithery login && npx smithery mcp add quidli/connect` ([listing](https://smithery.ai/servers/quidli/connect)).
 - **Grok:** Add `https://mcp.connect.quid.li` as a Custom connector at [grok.com/connectors](https://grok.com/connectors). Grok's connector UI does not support custom auth headers yet, so only keyless tools (lookup, social reputation, trust reads, price, chains) work there.
 
+Building an agent in code (Vercel AI SDK, OpenAI Agents SDK)? See [Use from code](https://docs.quidli.xyz/guides/mcp/#use-from-code).
+
 ### Verify with a lookup
 
 Ask your agent: *"Resolve the GitHub handle `justinquidli` to a wallet."*
