@@ -123,7 +123,7 @@ Run locally with Node.js 20+ to keep credentials on your machine or pay per call
 }
 ```
 
-- **x402 pay-per-call (no API key):** Replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<wallet-with-usdc-on-base>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Pays automatically on HTTP `402` for lookup and reputation calls. `connect_me`, `connect_drop`, `connect_drop_balance`, and trust writes still require `CONNECT_API_KEY`.
+- **x402 pay-per-call (no API key):** Replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<wallet-with-usdc-on-base>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Pays automatically on HTTP `402` for lookup, reputation, and trust-read calls. `connect_me`, `connect_drop`, `connect_drop_balance`, and trust writes still require `CONNECT_API_KEY`.
 - **Keyless local:** Omit both variables to call public endpoints or a local API with x402 disabled. If both are set, `CONNECT_API_KEY` takes precedence.
 
 ---
@@ -131,6 +131,8 @@ Run locally with Node.js 20+ to keep credentials on your machine or pay per call
 ## Tools and REST API
 
 REST base URL: `https://api.connect.quid.li` · Interactive docs: [docs.quidli.xyz/api/](https://docs.quidli.xyz/api/) · OpenAPI spec: [api.connect.quid.li/openapi.json](https://api.connect.quid.li/openapi.json)
+
+Direct REST calls to `https://api.connect.quid.li` pass API keys in the `x-api-key` header only (`Authorization: Bearer` on the REST API is for Privy session tokens; Bearer API keys are supported on the hosted MCP server at `https://mcp.connect.quid.li`).
 
 | MCP Tool | REST Endpoint | Auth | What it does |
 | --- | --- | --- | --- |
