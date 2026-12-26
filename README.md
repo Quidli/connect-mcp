@@ -100,7 +100,7 @@ Ask your agent: *"Resolve the GitHub handle `justinquidli` to a wallet."*
 ```
 <!-- connect-example:end -->
 
-Resolves GitHub, X, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, and phone, provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer funds, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+Resolves GitHub, X, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, and phone, provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer tokens, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
 ---
 
@@ -190,7 +190,7 @@ World Chain Sepolia (`4801`) is also available as a testnet.
 
 1. Create a scoped API key (optional read-only mode, token allowlists, recipient allowlists, expiry, and rolling **Limits**) at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
 2. Turn on **Payments** (and **Trust** for attestations) at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
-3. Fund the **Agent wallet** with tokens plus native gas via **Add funds**. For chains not covered by Payments, add an EIP-7702 delegation under **Onchain rules** on the same page.
+3. Add tokens plus native gas to the **Agent wallet** via **Add tokens**. For chains not covered by Payments, add an EIP-7702 delegation under **Onchain rules** on the same page.
 
 | Error | Fix |
 | --- | --- |
