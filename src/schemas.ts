@@ -195,6 +195,20 @@ export const dropInputSchema = {
     })
     .optional()
     .describe('Keep only recipients in the sender EAS trust graph.'),
+  memo: z
+    .string()
+    .max(280)
+    .nullable()
+    .optional()
+    .describe('Optional short note explaining why this payout was sent (max 280 characters).'),
+  referenceUrl: z
+    .string()
+    .url()
+    .max(512)
+    .refine((value) => /^https?:\/\//i.test(value), 'referenceUrl must use http:// or https://')
+    .nullable()
+    .optional()
+    .describe('Optional http:// or https:// link to external context such as a PR, issue, or post (max 512 characters).'),
 };
 
 export const trustIdentitySchema = linkedAccountSchema;

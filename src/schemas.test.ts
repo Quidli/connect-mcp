@@ -16,3 +16,31 @@ describe('Lens recipients', () => {
     expect(byId.success ? undefined : byId.error.issues.find((i) => i.path.join('.') === 'recipients.0.type')).toBeUndefined();
   });
 });
+
+describe('Drop memo and referenceUrl', () => {
+  const validDrop = {
+    idempotencyKey: '11111111-1111-4111-8111-111111111111',
+    chainId: 8453,
+    recipients: [{ type: 'github' as const, username: 'alice' }],
+    amountInWeiPerRecipient: '1000000',
+  };
+
+  it('accepts optional memo and http/https referenceUrl', () => {
+    expect(
+      z.object(dropInputSchema).safeParse({
+        ...validDrop,
+        memo: 'Merged PR #42',
+        referenceUrl: 'https://github.com/org/repo/pull/42',
+      }).success,
+    ).toBe(true);
+  });
+
+  it('rejects non-http(s) referenceUrl', () => {
+    expect(
+      z.object(dropInputSchema).safeParse({
+        ...validDrop,
+        referenceUrl: 'javascript:alert(1)',
+      }).success,
+    ).toBe(false);
+  });
+});
