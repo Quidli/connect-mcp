@@ -155,6 +155,13 @@ export const dropBalanceInputSchema = {
   chainId: z.number().int().describe('EVM chain ID or 1399811149 for Solana mainnet'),
 };
 
+export const dropStatusInputSchema = {
+  id: z
+    .string()
+    .uuid()
+    .describe('Payout ID returned by connect_drop (for example when status is awaiting_approval)'),
+};
+
 export const dropInputSchema = {
   idempotencyKey: z.string().uuid(),
   chainId: z.number().int().describe('EVM chain ID or 1399811149 for Solana mainnet'),

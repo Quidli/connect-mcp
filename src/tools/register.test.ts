@@ -39,7 +39,7 @@ function createMockServer(): {
 }
 
 describe('registerTools', () => {
-  it('registers exactly 14 tools without agent routes', () => {
+  it('registers exactly 15 tools without agent routes', () => {
     const { server, handlers } = createMockServer();
     const client = { request: vi.fn() } as unknown as ConnectClient;
 
@@ -135,6 +135,20 @@ describe('registerTools', () => {
       path: '/drop/balance',
       requireApiKey: true,
       query: { chainId: '8453' },
+    });
+  });
+
+  it('connect_drop_status GETs /drop/:id with requireApiKey', async () => {
+    const { server, handlers } = createMockServer();
+    const request = vi.fn().mockResolvedValue({ content: [] });
+    registerTools(server, { request } as unknown as ConnectClient);
+
+    await handlers.get('connect_drop_status')!({ id: '550e8400-e29b-41d4-a716-446655440000' });
+
+    expect(request).toHaveBeenCalledWith({
+      method: 'GET',
+      path: '/drop/550e8400-e29b-41d4-a716-446655440000',
+      requireApiKey: true,
     });
   });
 
@@ -244,7 +258,7 @@ describe('registerTools', () => {
       const { server, handlers } = createMockServer();
       registerTools(server, { request: vi.fn() } as unknown as ConnectClient);
 
-      expect(handlers.size).toBe(14);
+      expect(handlers.size).toBe(15);
       for (const name of SPEND_TOOLS) {
         expect(handlers.has(name), `${name} missing from the default set`).toBe(true);
       }
@@ -295,7 +309,7 @@ describe('registerTools', () => {
       const { server, handlers } = createMockServer();
       registerTools(server, { request: vi.fn() } as unknown as ConnectClient, { readOnly: true });
 
-      for (const name of [...SPEND_TOOLS, 'connect_me', 'connect_drop_balance']) {
+      for (const name of [...SPEND_TOOLS, 'connect_me', 'connect_drop_balance', 'connect_drop_status']) {
         expect(handlers.has(name), `${name} must not be offered read-only`).toBe(false);
       }
     });
@@ -319,10 +333,11 @@ describe('registerTools', () => {
     });
   });
 
-  it('keeps connect_drop_balance read-only despite its /drop path', () => {
+  it('keeps connect_drop_balance and connect_drop_status read-only despite their /drop paths', () => {
     const { server, annotations } = createMockServer();
     registerTools(server, { request: vi.fn() } as unknown as ConnectClient);
 
     expect(annotations.get('connect_drop_balance')!.readOnlyHint).toBe(true);
+    expect(annotations.get('connect_drop_status')!.readOnlyHint).toBe(true);
   });
 });

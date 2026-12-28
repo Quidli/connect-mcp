@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { dropInputSchema, lookupExposedInputSchema, lookupInputSchema, scoresByAccountInputSchema } from './schemas';
+import { dropInputSchema, dropStatusInputSchema, lookupExposedInputSchema, lookupInputSchema, scoresByAccountInputSchema } from './schemas';
 
 describe('Lens recipients', () => {
   it('lookup, exposed lookup and scores accept lens', () => {
@@ -42,5 +42,12 @@ describe('Drop memo and referenceUrl', () => {
         referenceUrl: 'javascript:alert(1)',
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('Drop status input', () => {
+  it('requires a UUID payout id', () => {
+    expect(z.object(dropStatusInputSchema).safeParse({ id: '11111111-1111-4111-8111-111111111111' }).success).toBe(true);
+    expect(z.object(dropStatusInputSchema).safeParse({ id: 'not-a-uuid' }).success).toBe(false);
   });
 });

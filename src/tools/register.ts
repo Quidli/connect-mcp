@@ -3,6 +3,7 @@ import type { ConnectClient } from '../client.js';
 import {
   dropBalanceInputSchema,
   dropInputSchema,
+  dropStatusInputSchema,
   lookupExposedInputSchema,
   lookupExposedReadOnlyInputSchema,
   lookupInputSchema,
@@ -26,6 +27,7 @@ export const CONNECT_MCP_TOOL_NAMES = [
   'connect_me',
   'connect_drop',
   'connect_drop_balance',
+  'connect_drop_status',
   'connect_trust_create',
   'connect_trust_revoke',
   'connect_trust_check',
@@ -218,7 +220,7 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
       'ERC-721: set tokenStandard to erc721, tokenContract to the collection, and tokenId on each recipient. Do not send an amount. One safeTransferFrom per NFT. ' +
       'ERC-1155: set tokenStandard to erc1155, tokenContract to the contract, and tokenId plus tokenAmount (quantity, at least 1) on each recipient. The same id can go to several recipients. One safeTransferFrom per recipient. ' +
       'An EIP-7702 delegation signed before the matching standard must be replaced. An Agent wallet enrolled under the previous Privy policy must turn Payments off and on again before sending NFTs. ' +
-      'Always call connect_drop_balance first. Returns 201 when submitted or 202 when recipients still processing; retry with the same idempotencyKey.',
+      'Always call connect_drop_balance first. Returns 201 when submitted, or 202 when recipients are still processing (retry with the same idempotencyKey) or when the payout exceeds the key auto-approve threshold (status awaiting_approval; poll connect_drop_status with the returned id).',
       inputSchema: dropInputSchema,
       annotations: { title: 'Send Tokens', ...SPENDS_FUNDS },
     },
@@ -251,6 +253,22 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
         path: '/drop/balance',
         requireApiKey: true,
         query: { chainId: String(chainId) },
+      }),
+  );
+
+  register(
+    'connect_drop_status',
+    {
+      title: 'Get Payout Status',
+      description: 'Get the current status and details of a payout created by this API key (including awaiting_approval, rejected, pending, success, partial_success, or failed, plus transferHash or rejectionReason). Requires CONNECT_API_KEY.',
+      inputSchema: dropStatusInputSchema,
+      annotations: { title: 'Get Payout Status', ...READ_ONLY },
+    },
+    async ({ id }) =>
+      client.request({
+        method: 'GET',
+        path: `/drop/${encodeURIComponent(id)}`,
+        requireApiKey: true,
       }),
   );
 
