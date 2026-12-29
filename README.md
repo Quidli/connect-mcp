@@ -123,7 +123,7 @@ Run locally with Node.js 20+ to keep credentials on your machine or pay per call
 }
 ```
 
-- **x402 pay-per-call (no API key):** Replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<wallet-with-usdc-on-base>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Pays automatically on HTTP `402` for lookup, reputation, and trust-read calls. `connect_me`, `connect_drop`, `connect_drop_balance`, and trust writes still require `CONNECT_API_KEY`.
+- **x402 pay-per-call (no API key):** Replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<wallet-with-usdc-on-base>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Pays automatically on HTTP `402` for lookup, reputation, and trust-read calls. `connect_me`, `connect_drop`, `connect_drop_balance`, `connect_drop_status`, and trust writes still require `CONNECT_API_KEY`.
 - **Keyless local:** Omit both variables to call public endpoints or a local API with x402 disabled. If both are set, `CONNECT_API_KEY` takes precedence.
 
 ---
@@ -147,7 +147,8 @@ Direct REST calls to `https://api.connect.quid.li` pass API keys in the `x-api-k
 | `connect_trust_graph` | `GET /trust/graph/:platform/:id` | Keyless / Key / x402 | List incoming and outgoing EAS trust edges |
 | `connect_me` | `GET /account/me` | **API key only** | API key owner profile, reputation, and linked accounts |
 | `connect_drop_balance` | `GET /drop/balance` | **API key only** | Agent wallet balances on a chain |
-| `connect_drop` | `POST /drop` | **API key only** | Send native, ERC-20, SPL, or ERC-721/ERC-1155 payouts (supports `trustFilter`) |
+| `connect_drop` | `POST /drop` | **API key only** | Send native, ERC-20, SPL, or ERC-721/ERC-1155 payouts (supports `trustFilter`, `memo`, `referenceUrl`) |
+| `connect_drop_status` | `GET /drop/:id` | **API key only** | Poll payout status (`awaiting_approval`, `rejected`, `success`, `transferHash`, `rejectionReason`) |
 | `connect_trust_create` | `POST /trust` | **API key only** | Create up to 50 onchain EAS trust attestations in one Base tx |
 | `connect_trust_revoke` | `POST /trust/revoke` | **API key only** | Revoke active trust attestations by target |
 
@@ -188,12 +189,15 @@ World Chain Sepolia (`4801`) is also available as a testnet.
 
 ### One-time setup
 
-1. Create a scoped API key (optional read-only mode, token allowlists, recipient allowlists, expiry, and rolling **Limits**) at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
-2. Turn on **Payments** (and **Trust** for attestations) at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
+1. Create a scoped API key (optional read-only mode, pause/resume toggle, token allowlists, rolling **Limits**, per-token `autoApproveMax` approval thresholds, recipient allowlists, and expiry) at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
+2. Turn on **Payments** (and **Trust** for attestations) at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents). Optionally add teammate **Approvers** and a Slack or Discord webhook under **Team alerts**.
 3. Add tokens plus native gas to the **Agent wallet** via **Add tokens**. For chains not covered by Payments, add an EIP-7702 delegation under **Onchain rules** on the same page.
+
+When a payout exceeds a token rule's `autoApproveMax` threshold, `connect_drop` returns HTTP `202` with `{ id, status: "awaiting_approval", message }` instead of executing immediately. The wallet owner or an authorized Approver can approve or reject it at [connect.quidli.xyz/agents#approvals](https://connect.quidli.xyz/agents#approvals), and the agent can poll `connect_drop_status` with the returned `id`.
 
 | Error | Fix |
 | --- | --- |
+| `API_KEY_PAUSED` | Resume the API key on the Developers page |
 | `Payments are off for this wallet...` | Turn on **Payments** on the Agents page |
 | `No active delegation on chainId N...` | Add an **Onchain rule** for that chain on the Agents page |
 | `Trust attestations are disabled...` | Turn on **Trust** on the Agents page (requires Base ETH for gas) |
