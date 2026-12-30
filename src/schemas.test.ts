@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { dropInputSchema, dropStatusInputSchema, lookupExposedInputSchema, lookupInputSchema, scoresByAccountInputSchema, trustGraphInputSchema } from './schemas';
+import { dropInputSchema, dropStatusInputSchema, lookupExposedInputSchema, lookupExposedReadOnlyInputSchema, lookupInputSchema, scoresByAccountInputSchema, trustGraphInputSchema } from './schemas';
 
 describe('Lens recipients', () => {
   it('lookup, exposed lookup and scores accept lens', () => {
@@ -65,5 +65,25 @@ describe('Drop status input', () => {
   it('requires a UUID payout id', () => {
     expect(z.object(dropStatusInputSchema).safeParse({ id: '11111111-1111-4111-8111-111111111111' }).success).toBe(true);
     expect(z.object(dropStatusInputSchema).safeParse({ id: 'not-a-uuid' }).success).toBe(false);
+  });
+});
+
+describe('Onchain name recipients (.eth, .base.eth, .sol, .sns)', () => {
+  it('connect_lookup accepts wallet onchain names while read-only lookup_exposed keeps wallet rejected', () => {
+    expect(
+      z.object(lookupInputSchema).safeParse({
+        recipients: [
+          { type: 'wallet', id: 'vitalik.eth' },
+          { type: 'wallet', username: 'jesse.base.eth' },
+          { type: 'wallet', id: 'toly.sol' },
+        ],
+      }).success,
+    ).toBe(true);
+
+    expect(
+      z.object(lookupExposedReadOnlyInputSchema).safeParse({
+        recipient: { type: 'wallet', id: 'vitalik.eth' },
+      }).success,
+    ).toBe(false);
   });
 });

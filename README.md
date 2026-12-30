@@ -100,7 +100,7 @@ Ask your agent: *"Resolve the GitHub handle `justinquidli` to a wallet."*
 ```
 <!-- connect-example:end -->
 
-Resolves GitHub, X, Twitch, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, and phone, provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer tokens, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+Resolves GitHub, X, Twitch, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, phone, and onchain names (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns` via `type: "wallet"`), provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer tokens, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
 ---
 

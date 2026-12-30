@@ -67,7 +67,7 @@ export const linkedAccountSchema = z
 
 const lookupRecipientSchema = z
   .object({
-    type: lookupSocialTypeSchema,
+    type: z.enum([...lookupSocialTypeSchema.options, 'wallet']),
     id: z.string().optional(),
     username: z.string().optional(),
   })
@@ -85,7 +85,7 @@ export const lookupInputSchema = {
   recipients: z
     .array(lookupRecipientSchema)
     .min(1)
-    .describe('Recipients to resolve to EVM/Solana wallets'),
+    .describe('Social recipients or wallet onchain names (.eth, .base.eth, .sol, .sns) to resolve to EVM/Solana wallets'),
 };
 
 export const lookupExposedInputSchema = {
@@ -185,7 +185,7 @@ export const dropInputSchema = {
     .array(dropRecipientSchema)
     .min(1)
     .describe(
-      'Wallet or social recipients (all wallet or all social, no mix). Social types: email, phone, telegram, discord, farcaster, twitter, github (numeric id or username), bluesky (DID or handle), lens (handle or account address), twitch (numeric id or username). linkedin and slack are not supported; use connect_lookup first, then type wallet. Optional amountInWei per recipient uses the same smallest-unit rules as amountInWeiPerRecipient. On EVM, wallet ids are 0x addresses; on Solana, base58 pubkeys. Social lookup payouts use ethWalletAddress on EVM and solWalletAddress on Solana.',
+      'Wallet or social recipients (all wallet or all social, no mix). Wallet recipients accept raw addresses (EVM 0x on EVM chains, Solana base58 on 1399811149) or onchain names (.eth and .base.eth on EVM chains, .sol and .sns on Solana). Social types: email, phone, telegram, discord, farcaster, twitter, github (numeric id or username), bluesky (DID or handle), lens (handle or account address), twitch (numeric id or username). linkedin and slack are not supported; use connect_lookup first, then type wallet. Optional amountInWei per recipient uses the same smallest-unit rules as amountInWeiPerRecipient. Social lookup payouts use ethWalletAddress on EVM and solWalletAddress on Solana.',
     ),
   amountInWeiPerRecipient: z
     .string()

@@ -115,7 +115,7 @@ export function registerTools(server: McpServer, client: ConnectClient, options:
     'connect_lookup',
     {
       title: 'Resolve Handle to Wallet',
-      description: 'Resolve social identities to EVM and Solana wallet addresses. Resolving a recipient who has no wallet provisions one for them, so this is read-only for the caller but not for the recipient. If status is processing, retry the same payload.',
+      description: 'Resolve social identities and onchain names (ENS .eth, Basenames .base.eth, Solana .sol / .sns via type wallet) to EVM and Solana wallet addresses. Resolving a social recipient who has no wallet provisions one for them, so this is read-only for the caller but not for the recipient. If status is processing, retry the same payload.',
       inputSchema: lookupInputSchema,
       annotations: { title: 'Resolve Handle to Wallet', ...READ_ONLY },
     },
