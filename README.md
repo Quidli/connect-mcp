@@ -6,9 +6,9 @@
 
 Open agentic payments built on social identity. Give AI agents scoped **Limits** and **Onchain rules** to resolve any social handle to an EVM or Solana wallet (no recipient signup), check social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains from Claude, Cursor, Gemini CLI, Codex, Google Antigravity, or any MCP client.
 
-[Website](https://quidli.xyz) · [Connect App & API Keys](https://connect.quidli.xyz/developers) · [Docs](https://docs.quidli.xyz) · [LLM Index](https://docs.quidli.xyz/llms.txt) · [Companion Wallet](https://wallet.quidli.xyz) · [GitHub](https://github.com/Quidli/connect-mcp)
+[Website](https://quidli.xyz) · [Connect App & API Keys](https://connect.quidli.xyz/developers) · [Docs](https://docs.quidli.xyz) · [LLM Index](https://docs.quidli.xyz/llms.txt) · [Companion Wallet](https://wallet.quidli.xyz) · [GitHub Action](https://github.com/Quidli/connect-payout-action) · [GitHub](https://github.com/Quidli/connect-mcp)
 
-Not using MCP? Every tool wraps the plain HTTP [REST API](#tools-and-rest-api) at `https://api.connect.quid.li`.
+Not using MCP? Every tool wraps the plain HTTP [REST API](#tools-and-rest-api) at `https://api.connect.quid.li`, or automate merged GitHub PR payouts with [Quidli/connect-payout-action](https://github.com/Quidli/connect-payout-action).
 
 ---
 
@@ -138,7 +138,7 @@ Direct REST calls to `https://api.connect.quid.li` pass API keys in the `x-api-k
 | --- | --- | --- | --- |
 | `connect_get_chains` | `GET /chains` | Public | List supported chains and feature flags (`lookup`, `drop`) |
 | `connect_get_price` | `GET /price` | Public | List x402 reference prices |
-| `connect_lookup` | `POST /lookup` | Keyless / Key / x402 | Resolve social handles to EVM and Solana wallets (provisions if new) |
+| `connect_lookup` | `POST /lookup` | Keyless / Key / x402 | Resolve social handles and onchain names (`.eth`, `.base.eth`, `.sol`/`.sns`) to EVM and Solana wallets (provisions new social handles) |
 | `connect_lookup_exposed` | `POST /lookup/exposed` | Keyless / Key / x402 | Inspect publicly exposed accounts without provisioning wallets |
 | `connect_scores_batch` | `POST /scores` | Keyless / Key / x402 | Batch social reputation for multiple accounts or usernames |
 | `connect_scores_by_account` | `GET /scores/:platform/:id` | Keyless / Key / x402 | Social reputation for one linked account |
@@ -147,7 +147,7 @@ Direct REST calls to `https://api.connect.quid.li` pass API keys in the `x-api-k
 | `connect_trust_graph` | `GET /trust/graph/:platform/:id` | Keyless / Key / x402 | List incoming and outgoing EAS trust edges |
 | `connect_me` | `GET /account/me` | **API key only** | API key owner profile, reputation, and linked accounts |
 | `connect_drop_balance` | `GET /drop/balance` | **API key only** | Agent wallet balances on a chain |
-| `connect_drop` | `POST /drop` | **API key only** | Send native, ERC-20, SPL, or ERC-721/ERC-1155 payouts (supports `trustFilter`, `memo`, `referenceUrl`) |
+| `connect_drop` | `POST /drop` | **API key only** | Send native, ERC-20, SPL, or ERC-721/ERC-1155 payouts to handles, wallet addresses, or onchain names (supports `trustFilter`, `memo`, `referenceUrl`) |
 | `connect_drop_status` | `GET /drop/:id` | **API key only** | Poll payout status (`awaiting_approval`, `rejected`, `success`, `transferHash`, `rejectionReason`) |
 | `connect_trust_create` | `POST /trust` | **API key only** | Create up to 50 onchain EAS trust attestations in one Base tx |
 | `connect_trust_revoke` | `POST /trust/revoke` | **API key only** | Revoke active trust attestations by target |

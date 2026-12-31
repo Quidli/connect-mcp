@@ -2,7 +2,7 @@
 
 Open agentic payments built on social identity. Resolve any social handle to an EVM or Solana wallet with no recipient signup.
 
-This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Twitch, Farcaster, ATProto (Bluesky or any PDS), Lens, Telegram, Discord, GitHub, LinkedIn, email or phone to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
+This plugin gives Claude the Quidli Connect tools and five skills that know how to use them: resolving a handle on X, Twitch, Farcaster, ATProto (Bluesky or any PDS), Lens, Telegram, Discord, GitHub, LinkedIn, email, phone, or an onchain name (`.eth`, `.base.eth`, `.sol` / `.sns`) to an EVM and Solana wallet, reading social reputation, working with EAS trust graphs, and preparing token or NFT sends across 12 chains.
 
 ## Install
 
@@ -24,7 +24,7 @@ Or, in Claude, upload a zip of this folder under **Customize → Plugins**.
 
 ## What the plugin runs and connects to
 
-- **One connector:** the hosted Connect MCP server at `https://mcp.connect.quid.li`, operated by Quidli. It exposes 14 tools.
+- **One connector:** the hosted Connect MCP server at `https://mcp.connect.quid.li`, operated by Quidli. It exposes 15 tools.
 - **No local code.** The plugin contains Markdown skills, a manifest and an icon. Nothing is installed or executed on your machine.
 - **What is sent:** the identities, wallet addresses and send details you ask Claude to look up or prepare go to the Connect server. The plugin sends nothing else, and reads no credentials from your machine.
 - **A side effect to know:** looking up a handle that has no wallet yet creates one for that person.
@@ -48,6 +48,7 @@ Ethereum, Base, Polygon, OP Mainnet, Arbitrum One, Avalanche, World Chain, Arc, 
 - Connect: https://connect.quidli.xyz
 - Companion wallet: https://wallet.quidli.xyz
 - Docs: https://docs.quidli.xyz
+- GitHub Action (PR payouts): https://github.com/Quidli/connect-payout-action
 - Server source: https://github.com/Quidli/connect-mcp
 - Issues: https://github.com/Quidli/connect-mcp/issues
 - Privacy policy: https://quidli.xyz/privacy
