@@ -1,10 +1,11 @@
 ---
 name: send
 description: >
-  Send tokens or NFTs by social handle from a Quidli Connect Agent wallet. Use when the user
-  asks to "send 5 USDC to @handle", "pay", "tip", "drop", "airdrop to this list", "pay out
-  contributors", "check my Connect balance", or wants to move tokens to people identified
-  by X, Twitch, Farcaster, ATProto (Bluesky or any PDS), Lens, Telegram, Discord, GitHub, email or phone.
+  Send tokens or NFTs by social handle or onchain name (.eth, .base.eth, .sol, .sns) from a
+  Quidli Connect Agent wallet. Use when the user asks to "send 5 USDC to @handle", "pay",
+  "tip", "drop", "airdrop to this list", "pay out contributors", "check my Connect balance",
+  or wants to move tokens to people identified by X, Twitch, Farcaster, ATProto (Bluesky or
+  any PDS), Lens, Telegram, Discord, GitHub, email, phone, or an onchain name.
 metadata:
   version: "1.0.5"
 ---
@@ -31,7 +32,7 @@ Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Agent w
 6. **Build recipients.** All social or all wallet in one call, never mixed.
    - Social types accepted directly: `twitter`, `twitch`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `telegram`, `discord`, `github`, `email`, `phone`.
    - `linkedin` and `slack`: resolve with `connect_lookup` first, then send as `type: "wallet"`.
-   - Wallet recipients: use `ethWalletAddress` on EVM chains and `solWalletAddress` on Solana. Never cross them.
+   - Wallet recipients: accept raw addresses (`ethWalletAddress` on EVM chains, `solWalletAddress` on Solana) or onchain names (`.eth` and `.base.eth` on EVM chains, `.sol` and `.sns` on Solana). Never cross EVM and Solana chains.
 
 ## Confirm
 
@@ -54,7 +55,7 @@ If the balance does not cover the total or gas is missing, say so here and do no
 
 - Call `connect_drop` with the confirmed payload.
 - `201`: submitted. Report `status` (`success`, `partial` or `failed`), `transferHash`, and any `failedRecipients`.
-- `202`: some recipients are still being provisioned and nothing was sent. Retry **with the same `idempotencyKey`** after a short wait. If it is still `202` after a few tries, report what is pending.
+- `202`: either some recipients are still being provisioned (`status: "processing"`, retry **with the same `idempotencyKey`** after a short wait), or the payout exceeded the token rule's `autoApproveMax` threshold (`status: "awaiting_approval"`). For `awaiting_approval`, do not retry `connect_drop`; report the queued payout `id`, point the user to `https://connect.quidli.xyz/agents#approvals`, and use `connect_drop_status` with that `id` to check whether it was approved, sent, or rejected.
 - `409`: this key was already used. Read the status in the message and report it. Do not send again.
 - `403`: the user's API key refused the send. Nothing was saved or sent. Read `code`:
   - `API_KEY_READ_ONLY`: this key cannot send.
@@ -72,6 +73,7 @@ If the balance does not cover the total or gas is missing, say so here and do no
 
 ## Options worth offering
 
+- `memo` and `referenceUrl`: optional payout context (short description up to 280 chars, and an `http://` or `https://` link up to 512 chars such as a PR or issue) shown in payout history, approvals, and team alerts.
 - `ignoreFailedRecipients: true`: send to everyone who resolved and skip the rest. Offer it for lists; the skipped ones come back in `failedRecipients`.
 - `trustFilter: { mode, context? }`: `require` fails the send if anyone is outside the sender's trust graph; `skip` drops them and lists them in `failedRecipients`. Offer it when the user talks about allowlists or trusted contributors.
 - Per-recipient amounts: put `amountInWei` on each recipient and omit `amountInWeiPerRecipient`.
