@@ -25,7 +25,7 @@ Never expose raw API keys in chat. If an authenticated tool returns `401` / miss
 1. **Prefer `connect_lookup_exposed` for passive inspection.** It returns only publicly exposed accounts and profile metadata without provisioning new wallets.
 2. **Use `connect_lookup` only when payout addresses are needed.** `connect_lookup` provisions an embedded wallet for recipients who do not have one yet; avoid calling it speculatively.
    - An unexposed social link (such as a Telegram username) may return `profile: null` on `connect_lookup_exposed` yet resolve via `connect_lookup`.
-   - Use the unified recipient schema: `type` plus exactly one of `id` or `username` (`slack` accepts `id` only; onchain names ENS `.eth`, Basenames `.base.eth`, and Solana `.sol` / `.sns` use `type: "wallet"` with `id` or `username`). Raw wallet addresses are rejected on lookup and accepted directly on `connect_drop`.
+   - Use the unified recipient schema: `type` plus exactly one of `id` or `username` (`slack` accepts `id` only; onchain names ENS `.eth`, Basenames `.base.eth`, and Solana `.sns` use `type: "wallet"` with `id` or `username`). Raw wallet addresses are rejected on lookup and accepted directly on `connect_drop`.
 3. **Check reputation or trust before paying unknown recipients** with `connect_scores_batch` (`quidli_score` 0–100, `neynar_score` / `lens_score` 0–1, `ethos_*` 0–2800), `connect_trust_check`, or `connect_trust_graph`.
 
 ## Sending (`connect_drop`) Workflow
@@ -39,7 +39,7 @@ Follow this sequence before calling `connect_drop`:
    - If the user did not specify a chain and multiple chains have sufficient balance, list the eligible chains and ask which one to use before sending.
 3. **Confirm recipient, chain, token, and amount** with the user before executing irreversible on-chain transfers whenever anything is ambiguous.
 4. **Apply platform and chain rules:**
-   - **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as `.eth`, `.base.eth`, and `.sol` / `.sns` onchain names (match `.eth`/`.base.eth` to EVM chains and `.sol`/`.sns` to Solana `1399811149`). Never mix `wallet` and social recipient types in one `connect_drop` call.
+   - **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as `.eth`, `.base.eth`, and `.sns` onchain names (match `.eth`/`.base.eth` to EVM chains and `.sns` to Solana `1399811149`). Never mix `wallet` and social recipient types in one `connect_drop` call.
    - **Unsupported social types on `/drop`:** `linkedin` and `slack` are not supported directly as social recipients. Resolve them with `connect_lookup` first, then pass `type: "wallet"` with `ethWalletAddress` (EVM) or `solWalletAddress` (Solana).
    - **Optional context:** Pass `memo` (up to 280 chars) and `referenceUrl` (`http://` or `https://`, up to 512 chars) when you know the reason or source link for the payout (e.g. a PR or issue URL).
    - **Native tokens:** Omit `tokenContract` or set it to `null` (never pass the zero address).

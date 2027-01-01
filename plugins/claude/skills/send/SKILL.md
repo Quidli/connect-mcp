@@ -1,7 +1,7 @@
 ---
 name: send
 description: >
-  Send tokens or NFTs by social handle or onchain name (.eth, .base.eth, .sol, .sns) from a
+  Send tokens or NFTs by social handle or onchain name (.eth, .base.eth, .sns) from a
   Quidli Connect Agent wallet. Use when the user asks to "send 5 USDC to @handle", "pay",
   "tip", "drop", "airdrop to this list", "pay out contributors", "check my Connect balance",
   or wants to move tokens to people identified by X, Twitch, Farcaster, ATProto (Bluesky or
@@ -32,7 +32,7 @@ Send native tokens, ERC-20 / SPL tokens or NFTs from the API key owner's Agent w
 6. **Build recipients.** All social or all wallet in one call, never mixed.
    - Social types accepted directly: `twitter`, `twitch`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `telegram`, `discord`, `github`, `email`, `phone`.
    - `linkedin` and `slack`: resolve with `connect_lookup` first, then send as `type: "wallet"`.
-   - Wallet recipients: accept raw addresses (`ethWalletAddress` on EVM chains, `solWalletAddress` on Solana) or onchain names (`.eth` and `.base.eth` on EVM chains, `.sol` and `.sns` on Solana). Never cross EVM and Solana chains.
+   - Wallet recipients: accept raw addresses (`ethWalletAddress` on EVM chains, `solWalletAddress` on Solana) or onchain names (`.eth` and `.base.eth` on EVM chains, `.sns` on Solana). Never cross EVM and Solana chains.
 
 ## Confirm
 

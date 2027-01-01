@@ -1,6 +1,6 @@
 Open agentic payments built on social identity.
 
-Resolve any social handle (GitHub, X, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, or phone) or onchain name (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns`) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send any token or NFT across 12 mainnet chains under scoped **Limits** and **Onchain rules**.
+Resolve any social handle (GitHub, X, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, or phone) or onchain name (ENS `.eth`, Basenames `.base.eth`, Solana `.sns`) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs on Base, inspect multi-chain balances, and send any token or NFT across 12 mainnet chains under scoped **Limits** and **Onchain rules**.
 
 ## Included
 

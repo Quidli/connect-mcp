@@ -100,7 +100,7 @@ Ask your agent: *"Resolve the GitHub handle `justinquidli` to a wallet."*
 ```
 <!-- connect-example:end -->
 
-Resolves GitHub, X, Twitch, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, phone, and onchain names (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns` via `type: "wallet"`), provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer tokens, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+Resolves GitHub, X, Twitch, Telegram, Discord, LinkedIn, Farcaster, ATProto (Bluesky or any PDS), Lens, Slack, email, phone, and onchain names (ENS `.eth`, Basenames `.base.eth`, Solana `.sns` via `type: "wallet"`), provisioning a wallet automatically for anyone new to Quidli. Recipients without a custom app UI can sign in with that handle at [wallet.quidli.xyz](https://wallet.quidli.xyz) (our free companion wallet) to view balances, inspect NFTs, and transfer tokens, or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
 ---
 
@@ -138,7 +138,7 @@ Direct REST calls to `https://api.connect.quid.li` pass API keys in the `x-api-k
 | --- | --- | --- | --- |
 | `connect_get_chains` | `GET /chains` | Public | List supported chains and feature flags (`lookup`, `drop`) |
 | `connect_get_price` | `GET /price` | Public | List x402 reference prices |
-| `connect_lookup` | `POST /lookup` | Keyless / Key / x402 | Resolve social handles and onchain names (`.eth`, `.base.eth`, `.sol`/`.sns`) to EVM and Solana wallets (provisions new social handles) |
+| `connect_lookup` | `POST /lookup` | Keyless / Key / x402 | Resolve social handles and onchain names (`.eth`, `.base.eth`, `.sns`) to EVM and Solana wallets (provisions new social handles) |
 | `connect_lookup_exposed` | `POST /lookup/exposed` | Keyless / Key / x402 | Inspect publicly exposed accounts without provisioning wallets |
 | `connect_scores_batch` | `POST /scores` | Keyless / Key / x402 | Batch social reputation for multiple accounts or usernames |
 | `connect_scores_by_account` | `GET /scores/:platform/:id` | Keyless / Key / x402 | Social reputation for one linked account |

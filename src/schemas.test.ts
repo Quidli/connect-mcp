@@ -68,14 +68,14 @@ describe('Drop status input', () => {
   });
 });
 
-describe('Onchain name recipients (.eth, .base.eth, .sol, .sns)', () => {
+describe('Onchain name recipients (.eth, .base.eth, .sns)', () => {
   it('connect_lookup accepts wallet onchain names while read-only lookup_exposed keeps wallet rejected', () => {
     expect(
       z.object(lookupInputSchema).safeParse({
         recipients: [
           { type: 'wallet', id: 'vitalik.eth' },
           { type: 'wallet', username: 'jesse.base.eth' },
-          { type: 'wallet', id: 'toly.sol' },
+          { type: 'wallet', id: 'toly.sns' },
         ],
       }).success,
     ).toBe(true);
