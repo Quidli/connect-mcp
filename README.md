@@ -185,7 +185,7 @@ World Chain Sepolia (`4801`) is also available as a testnet.
 
 ## Sending payouts, NFTs, and trust
 
-`connect_drop` and trust writes spend from your **Agent wallet**, keeping your **Personal wallet** separate (on Solana, both share one address).
+`connect_drop` and trust writes spend from your **Agent wallet**, keeping your **Personal wallet** separate on both EVM and Solana.
 
 ### One-time setup
 
