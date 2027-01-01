@@ -4,7 +4,7 @@
 [![npm downloads](https://img.shields.io/npm/dw/@quidli/connect-mcp.svg)](https://www.npmjs.com/package/@quidli/connect-mcp)
 [![license](https://img.shields.io/npm/l/@quidli/connect-mcp.svg)](./LICENSE)
 
-Open agentic payments built on social identity. Give AI agents scoped **Limits** and **Onchain rules** to resolve any social handle to an EVM or Solana wallet (no recipient signup), check social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains from Claude, Cursor, Gemini CLI, Codex, Google Antigravity, or any MCP client.
+Open agentic payments built on social identity. Give AI agents scoped **Limits** and **Onchain rules** to resolve any social handle or onchain name (`.eth`, `.base.eth`, `.sol`) to an EVM or Solana wallet (no recipient signup), check social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains from Claude, Cursor, Gemini CLI, Codex, Google Antigravity, or any MCP client.
 
 [Website](https://quidli.xyz) · [Connect App & API Keys](https://connect.quidli.xyz/developers) · [Docs](https://docs.quidli.xyz) · [LLM Index](https://docs.quidli.xyz/llms.txt) · [Companion Wallet](https://wallet.quidli.xyz) · [GitHub Action](https://github.com/Quidli/connect-payout-action) · [GitHub](https://github.com/Quidli/connect-mcp)
 

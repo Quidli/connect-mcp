@@ -1,7 +1,7 @@
 {
   "name": "@quidli/connect-mcp",
   "version": "0.6.12",
-  "description": "Open agentic payments built on social identity. Resolve any social handle to an EVM or Solana wallet (no recipient signup), verify social reputation and EAS trust graphs, and send any token or NFT across 12 chains under scoped Limits and Onchain rules.",
+  "description": "Open agentic payments built on social identity. Resolve any social handle or onchain name (.eth, .base.eth, .sol) to an EVM or Solana wallet (no recipient signup), verify social reputation and EAS trust graphs, and send any token or NFT across 12 chains under scoped Limits and Onchain rules.",
   "keywords": [
     "mcp",
     "mcp-server",
